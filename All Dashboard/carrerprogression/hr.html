@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HR Panel - Promotion</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f6fc;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      max-width: 1100px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1d3557, #457b9d);
+      color: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .header i {
+      font-size: 24px;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: 600;
+    }
+
+    label i {
+      margin-right: 8px;
+      color: #457b9d;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 5px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      background: #457b9d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #1d3557;
+    }
+
+    .success-msg {
+      color: green;
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .error-message {
+      font-size: 13px;
+      color: red;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <i class="fas fa-user-tie"></i>
+      <h2>HR  - Carrer Progression</h2>
+    </div>
+
+    <label for="empId"><i class="fas fa-id-badge"></i>Employee ID <span style="color:red;">*</span></label>
+    <input type="text" id="empId" placeholder="Enter Employee ID" required />
+    <span id="empIdError" class="error-message"></span>
+
+    <label for="empName"><i class="fas fa-user"></i>Employee Name <span style="color:red;">*</span></label>
+    <input type="text" id="empName" placeholder="Enter Employee Name" required />
+    <span id="empNameError" class="error-message"></span>
+
+    <label for="currentDesignation"><i class="fas fa-briefcase"></i>Current Designation</label>
+    <input type="text" id="currentDesignation" placeholder="Current Role/Designation" />   
+    <span id="currentDesignationError"class="error-message"></span>
+
+    <label for="newDesignation"><i class="fas fa-level-up-alt"></i>New Designation <span style="color:red;">*</span></label>
+    <input type="text" id="newDesignation" placeholder="New Role/Designation" required />
+    <span id="newDesignationError" class="error-message"></span>
+
+    <label for="oldSalary"><i class="fas fa-money-bill-wave"></i>Old Salary <span style="color:red;">*</span></label>
+    <input type="number" id="oldSalary" placeholder="Old Salary" min="0" required />
+
+    <label for="newSalary"><i class="fas fa-money-check-alt"></i>New Salary <span style="color:red;">*</span></label>
+    <input type="number" id="newSalary" placeholder="New Salary" min="0" required />
+
+    <label for="bonus"><i class="fas fa-gift"></i>Bonus (if any)</label>
+    <input type="number" id="bonus" placeholder="Bonus Amount" min="0" />
+
+    <label for="incrementPercent"><i class="fas fa-percentage"></i>Increment Percentage (if any)</label>
+    <input type="number" id="incrementPercent" placeholder="e.g., 10%" min="0" step="0.1" />
+
+    <label for="promotionDate"><i class="fas fa-calendar-check"></i>Promotion Date <span style="color:red;">*</span></label>
+    <input type="date" id="promotionDate" required />
+
+    <label for="promotionBasis"><i class="fas fa-clipboard-list"></i>Promotion Basis <span style="color:red;">*</span></label>
+    <select id="promotionBasis" required>
+      <option value="" disabled selected>Select basis for promotion</option>
+      <option value="Performance Excellence">Performance Excellence</option>
+      <option value="Skills and Competencies">Skills and Competencies</option>
+      <option value="Experience and Tenure">Experience and Tenure</option>
+      <option value="Additional Responsibilities">Additional Responsibilities</option>
+      <option value="Contributions to Company Goals">Contributions to Company Goals</option>
+      <option value="Behavior and Attitude">Behavior and Attitude</option>
+      <option value="Manager/Peer Recommendation">Manager/Peer Recommendation</option>
+      <option value="Succession Planning">Succession Planning</option>
+    </select>
+
+    <label for="remarks"><i class="fas fa-sticky-note"></i>Remarks / Notes</label>
+    <textarea id="remarks" placeholder="Any additional comments or notes"></textarea>
+
+    <button onclick="addPromotionRecord()">Add Promotion</button>
+    <div class="success-msg" id="successMsg"></div>
+  </div>
+
+  <script>
+    const empIdInput = document.getElementById("empId");
+    const empNameInput = document.getElementById("empName");
+    const currentDesignationInput=document.getElementById("currentDesignation");
+    const newDesignationInput=document.getElementById("newDesignation");
+    const employeeIdError = document.getElementById("empIdError");
+    const empNameError = document.getElementById("empNameError");
+    const currentDesignationError=document.getElementById("currentDesignationError");
+    const newDesignationError=document.getElementById("newDesignationError");
+
+    empNameInput.addEventListener("keypress", function (e) {
+      const char = String.fromCharCode(e.which);
+      if (!/^[A-Za-z\s]$/.test(char) || this.value.length >= 30) {
+        e.preventDefault();
+      }
+    });
+
+    empNameInput.addEventListener("input", function () {
+      const value = this.value.trim();
+      if (value.length < 5) {
+        empNameError.textContent = "Employee name must be at least 5 characters.";
+      } else if (value.length > 30) {
+        empNameError.textContent = "Employee name cannot exceed 30 characters.";
+      } else {
+        empNameError.textContent = "";
+      }
+    });
+
+   
+currentDesignationInput.addEventListener("keypress", function (e) {
+      const char = String.fromCharCode(e.which);
+      if (!/^[A-Za-z\s]$/.test(char) || this.value.length >= 30) {
+        e.preventDefault();
+      }
+    });
+
+    currentDesignationInput.addEventListener("input", function () {
+      const value = this.value.trim();
+      if (value.length < 5) {
+        currentDesignationError.textContent = "Current Designation must be at least 5 characters.";
+      } else if (value.length > 30) {
+        currentDesignationError.textContent = "Current Designation cannot exceed 30 characters.";
+      } else {
+        currentDesignationError.textContent = "";
+      }
+    });
+
+newDesignationInput.addEventListener("keypress", function (e) {
+      const char = String.fromCharCode(e.which);
+      if (!/^[A-Za-z\s]$/.test(char) || this.value.length >= 30) {
+        e.preventDefault();
+      }
+    });
+
+    newDesignationInput.addEventListener("input", function () {
+      const value = this.value.trim();
+      if (value.length < 5) {
+        newDesignationError.textContent = "New Designation must be at least 5 characters.";
+      } else if (value.length > 30) {
+        newDesignationError.textContent = "New Designation cannot exceed 30 characters.";
+      } else {
+        newDesignationError.textContent = "";
+      }
+    });
+
+    
+    empIdInput.addEventListener("input", function () {
+                let value = this.value.toUpperCase();
+                if (!value.startsWith("ATS0")) {
+                    value = "ATS0" + value.replace(/[^0-9]/g, "");
+                }
+                const prefix = "ATS0";
+                const suffix = value.slice(4).replace(/[^0-9]/g, "");
+                this.value = prefix + suffix.slice(0, 3);
+                validateEmployeeId();
+            });
+
+            function validateEmployeeId() {
+                const value = empIdInput.value;
+                const validPattern = /^ATS0\d{3}$/;
+                const isZero = value === "ATS000" || value === "ATS0000";
+                if (!validPattern.test(value) || isZero) {
+                    empIdError.textContent = isZero
+                        ? "Employee ID cannot be 'ATS000'."
+                        : "Employee ID must be in the format 'ATS0XXX' (3 digits).";
+                    empIdError.style.display = "block";
+                    emplIdInput.classList.add("invalid");
+                    return false;
+                } else {
+                    empIdError.textContent = "";
+                    empIdError.style.display = "none";
+                    empIdInput.classList.remove("invalid");
+                    return true;
+                }
+            }
+
+    function addPromotionRecord() {
+      const empId = empIdInput.value.trim();
+      const empName = empNameInput.value.trim();
+      const currentDesignation = currentDesignationInput.value.trim();
+      const newDesignation = newDesignationInput.value.trim();
+      const oldSalary = document.getElementById('oldSalary').value.trim();
+      const newSalary = document.getElementById('newSalary').value.trim();
+      const bonus = document.getElementById('bonus').value.trim();
+      const incrementPercent = document.getElementById('incrementPercent').value.trim();
+      const promotionDate = document.getElementById('promotionDate').value;
+      const promotionBasis = document.getElementById('promotionBasis').value;
+      const remarks = document.getElementById('remarks').value.trim();
+
+      const isValidId = validateEmployeeId();
+      const isValidName = empName.length >= 5 && empName.length <= 30;
+
+      if (!isValidId || !isValidName) {
+        alert("Please fix the validation errors before submitting.");
+        return;
+      }
+
+      if (!empId || !empName || !newDesignation || !oldSalary || !newSalary || !promotionDate || !promotionBasis) {
+        alert("Please fill in all required fields marked with *.");
+        return;
+      }
+
+      if (parseFloat(newSalary) < parseFloat(oldSalary)) {
+        alert("New salary must be greater than or equal to old salary.");
+        return;
+      }
+
+      const newRecord = {
+        empId,
+        empName,
+        currentDesignation: currentDesignation || null,
+        newDesignation,
+        oldSalary: parseFloat(oldSalary),
+        newSalary: parseFloat(newSalary),
+        bonus: bonus ? parseFloat(bonus) : null,
+        incrementPercent: incrementPercent ? parseFloat(incrementPercent) : null,
+        promotionDate,
+        promotionBasis,
+        remarks: remarks || null
+      };
+
+      const records = JSON.parse(localStorage.getItem('promotionRecords') || '[]');
+      records.push(newRecord);
+      localStorage.setItem('promotionRecords', JSON.stringify(records));
+
+      document.getElementById('successMsg').textContent = "Promotion record added successfully!";
+      document.querySelectorAll("input, textarea, select").forEach(el => el.value = "");
+      employeeIdError.textContent = "";
+      empNameError.textContent = "";
+    }
+  </script>
+
+</body>
+</html>

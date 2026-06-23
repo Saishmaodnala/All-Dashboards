@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Request Form</title>
+
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* background: linear-gradient(to right, #dfe9f3, #ffffff); */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        text-shadow: 0 0 5px rgba(142, 45, 226, 0.6);
+      }
+
+      50% {
+        text-shadow: 0 0 20px rgba(142, 45, 226, 1);
+      }
+
+      100% {
+        text-shadow: 0 0 5px rgba(142, 45, 226, 0.6);
+      }
+    }
+
+    .glass-container {
+      /* background: rgba(255, 255, 255, 0.2); */
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 1100px;
+      max-width: 100%;
+      border: 1px solid blue;
+      color: #333;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .glass-container::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(142, 45, 226, 0.1), transparent 70%);
+      transform: rotate(25deg);
+      pointer-events: none;
+    }
+
+   .glass-container h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      background: linear-gradient(90deg, #8e2de2, #4a00e0);
+      color: white;
+      border-radius: 10px;
+      padding: 18px 0;
+      box-shadow: 0 2px 8px rgba(142, 45, 226, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-container h2:hover {
+      animation: pulseGlow 1.5s infinite;
+      transform: scale(1.05);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.6);
+      color: #333;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    textarea:focus {
+      border-color: #8e2de2;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(100, 100, 100, 0.5);
+    }
+
+    button {
+      width: 200px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(90deg, #8e2de2, #4a00e0);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      margin: 20px auto 0;
+      display: block;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #4a00e0, #8e2de2);
+      transform: scale(1.03);
+    }
+
+    #leave-form {
+      display: block;
+    }
+
+    #msg {
+      text-align: center;
+      font-size: 18px;
+      color: #00c853;
+      display: none;
+      margin-bottom: 20px;
+    }
+
+    .error-msg {
+      color: #ff1744;
+      font-size: 13px;
+      margin-top: 4px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glass-container">
+    <h2><i class="fas fa-calendar-alt"></i> Leave Request Form</h2>
+
+    <h3 id="msg">REQUEST SUBMITTED SUCCESSFULLY . . .</h3>
+
+    <form id="leave-form">
+      <div class="form-group">
+        <label for="employeeName">
+          <i class="fas fa-user"></i> Employee Name *
+        </label>
+        <input type="text" id="employeeName" name="employeeName" required placeholder="Enter Employee Name">
+        <div class="error-msg" id="employeeNameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="employeeId">
+          <i class="fas fa-id-badge"></i> Employee ID *
+        </label>
+        <input type="text" id="employeeId" name="employeeId" required placeholder="Enter Employee ID (e.g., ATS0123)">
+        <div class="error-msg" id="employeeIdError"></div>
+      </div>
+
+      <div class="form-group" style="display: none;">
+        <input type="text" id="request-status" name="status" value="Pending">
+      </div>
+
+      <div class="form-group">
+        <label for="startDate">
+          <i class="fas fa-calendar-plus"></i> Start Date *
+        </label>
+        <input type="date" id="startDate" name="startDate" required>
+        <div class="error-msg" id="startDateError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="endDate">
+          <i class="fas fa-calendar-check"></i> End Date *
+        </label>
+        <input type="date" id="endDate" name="endDate" required>
+        <div class="error-msg" id="endDateError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="reason">
+          <i class="fas fa-align-left"></i> Reason for Leave *
+        </label>
+        <textarea id="reason" name="reason" required placeholder="Brief explanation..."></textarea>
+      </div>
+
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const msg = document.querySelector("#msg");
+      const leaveForm = document.querySelector('#leave-form');
+
+
+      leaveForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        leaveForm.style.display = "none";
+        msg.style.display = "block";
+
+        const formData = new FormData(leaveForm);
+        const data = {};
+
+        formData.forEach((value, key) => {
+          data[key] = value; // Convert FormData to a plain object
+        });
+
+        // Get existing data from localStorage, or initialize as an empty array
+        const storedData = JSON.parse(localStorage.getItem("leaveForm")) || [];
+
+        // Add the new form data to the array
+        storedData.push(data);
+
+        // Save the updated array back to localStorage
+        localStorage.setItem("leaveForm", JSON.stringify(storedData));
+        console.log("Data saved:", storedData);
+      });
+    });
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const employeeNameInput = document.getElementById("employeeName");
+      const employeeNameError = document.getElementById("employeeNameError");
+
+      // Restrict input to alphabets only and limit length
+      employeeNameInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+
+        // Allow only alphabets and spaces
+        if (!/^[A-Za-z\s]$/.test(char)) {
+          e.preventDefault(); // Prevent invalid input
+        }
+
+        // Prevent typing more than 30 characters
+        if (employeeNameInput.value.length >= 30) {
+          e.preventDefault();
+        }
+      });
+
+      // Validate input length and show/hide error message
+      employeeNameInput.addEventListener("input", function () {
+        const value = employeeNameInput.value.trim();
+
+        if (value.length < 5) {
+          employeeNameError.textContent = "Employee name must be at least 5 characters.";
+          employeeNameError.style.display = "block";
+        } else if (value.length > 30) {
+          employeeNameError.textContent = "Employee name cannot exceed 30 characters.";
+          employeeNameError.style.display = "block";
+        } else {
+          employeeNameError.textContent = "";
+          employeeNameError.style.display = "none";
+        }
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const employeeIdInput = document.getElementById("employeeId");
+      const employeeIdError = document.getElementById("employeeIdError");
+
+      // Validate Employee ID on input
+      employeeIdInput.addEventListener("input", function () {
+        let value = employeeIdInput.value.toUpperCase(); // Convert input to uppercase
+        const idPattern = /^ATS0\d{0,3}$/; // Pattern for ATS0 followed by up to 3 digits
+
+        // Force uppercase for the prefix
+        if (!value.startsWith("ATS")) {
+          employeeIdError.textContent = "Employee ID must start with 'ATS'.";
+          employeeIdError.style.display = "block";
+          employeeIdInput.value = value.replace(/[^A-Z0-9]/g, "").toUpperCase().slice(0, 3); // Restrict to uppercase letters and digits
+          return;
+        }
+
+        // Restrict input to "ATS0" followed by digits only
+        const prefix = "ATS0";
+        const suffix = value.slice(4); // Extract the part after "ATS0"
+
+        if (!/^\d*$/.test(suffix)) {
+          employeeIdError.textContent = "Only digits are allowed after 'ATS0'.";
+          employeeIdError.style.display = "block";
+          employeeIdInput.value = prefix + suffix.replace(/\D/g, ""); // Remove non-digit characters
+          return;
+        }
+
+        // Prevent typing more than 7 characters
+        if (value.length > 7) {
+          employeeIdInput.value = value.slice(0, 7); // Restrict length to 7
+        }
+
+        // Check if the length is less than 7 characters
+        if (value.length < 7) {
+          employeeIdError.textContent = "Employee ID must be exactly 7 characters.";
+          employeeIdError.style.display = "block";
+          return;
+        }
+
+        // Check if the suffix is "000"
+        if (suffix === "000") {
+          employeeIdError.textContent = "Employee ID cannot end with '000'.";
+          employeeIdError.style.display = "block";
+          return;
+        }
+
+        // If all validations pass, hide the error message
+        employeeIdError.textContent = "";
+        employeeIdError.style.display = "none";
+      });
+
+      // Prevent invalid characters on keypress
+      employeeIdInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which).toUpperCase(); // Convert to uppercase
+        const value = employeeIdInput.value;
+
+        // Allow only uppercase letters for "ATS" and digits for the suffix
+        if (value.length < 3 && !/[A-Z]/.test(char)) {
+          e.preventDefault(); // Prevent invalid input for "ATS"
+        } else if (value.length >= 3 && value.length < 7 && !/\d/.test(char)) {
+          e.preventDefault(); // Prevent invalid input for the numeric suffix
+        }
+
+        // Prevent typing more than 7 characters
+        if (value.length >= 7) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const reasonInput = document.getElementById("reason");
+      const reasonError = document.createElement("div");
+      reasonError.id = "reasonError";
+      reasonError.style.color = "red";
+      reasonError.style.display = "none";
+      reasonInput.parentElement.appendChild(reasonError);
+
+      // Restrict input to characters only
+      reasonInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+
+        // Allow only alphabets and spaces
+        if (!/^[A-Za-z\s]$/.test(char)) {
+          e.preventDefault(); // Prevent invalid input
+        }
+      });
+
+      // Validate input length and show/hide error message
+      reasonInput.addEventListener("input", function () {
+        const value = reasonInput.value.trim();
+
+        if (value.length < 5) {
+          reasonError.textContent = "Reason must be at least 5 characters.";
+          reasonError.style.display = "block";
+        } else if (value.length > 200) {
+          reasonError.textContent = "Reason cannot exceed 200 characters.";
+          reasonError.style.display = "block";
+          reasonInput.value = value.slice(0, 200); // Restrict length to 200
+        } else {
+          reasonError.textContent = "";
+          reasonError.style.display = "none";
+        }
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const today = new Date().toISOString().split("T")[0];
+
+      // Restrict year to exactly 4 digits for date inputs
+      function restrictYearInput(inputElement) {
+        inputElement.addEventListener("input", function () {
+          let value = this.value;
+          const [year, month, day] = value.split("-");
+          if (year && year.length > 4) {
+            this.value = `${year.slice(0, 4)}-${month || ""}-${day || ""}`;
+          }
+        });
+      }
+
+      // Validate Start Date
+      function validateStartDate() {
+        const startDate = document.getElementById("startDate").value;
+        const currentDate = new Date(today);
+        const selectedDate = new Date(startDate);
+        const errorElement = document.getElementById("startDateError");
+        const inputElement = document.getElementById("startDate");
+
+        if (startDate && selectedDate < currentDate) {
+          errorElement.textContent = "Start date cannot be in the past.";
+          errorElement.style.display = "block";
+          inputElement.classList.add("invalid");
+          return false;
+        } else {
+          errorElement.style.display = "none";
+          inputElement.classList.remove("invalid");
+          return true;
+        }
+      }
+
+      // Validate End Date
+      function validateEndDate() {
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+        const currentDate = new Date(today);
+        const selectedStartDate = new Date(startDate);
+        const selectedEndDate = new Date(endDate);
+        const errorElement = document.getElementById("endDateError");
+        const inputElement = document.getElementById("endDate");
+
+        if (
+          endDate &&
+          (selectedEndDate < currentDate || (startDate && selectedEndDate < selectedStartDate))
+        ) {
+          errorElement.textContent =
+            selectedEndDate < currentDate
+              ? "End date cannot be in the past."
+              : "End date cannot be earlier than the start date.";
+          errorElement.style.display = "block";
+          inputElement.classList.add("invalid");
+          return false;
+        } else {
+          errorElement.style.display = "none";
+          inputElement.classList.remove("invalid");
+          return true;
+        }
+      }
+
+      // Apply year restriction to Start Date and End Date
+      restrictYearInput(document.getElementById("startDate"));
+      restrictYearInput(document.getElementById("endDate"));
+
+      // Add event listeners for validation
+      document.getElementById("startDate").addEventListener("change", validateStartDate);
+      document.getElementById("startDate").addEventListener("change", validateEndDate); // Revalidate end date when start date changes
+      document.getElementById("endDate").addEventListener("change", validateEndDate);
+    });
+
+  </script>
+</body>
+
+</html>

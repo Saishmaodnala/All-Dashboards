@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Management Form - HR</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+
+        .tab-container {
+            background: #fff;
+            padding: 20px;
+            max-width: 1050px;
+            margin: 30px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .tab-container:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #fff;
+           background: linear-gradient(135deg, #344f7e 0%, #2980b8 100%);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            opacity: 0.9;
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            animation: pulse 2s infinite alternate;
+        }
+
+        h2:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(1.03);
+                opacity: 1;
+            }
+        }
+
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 25px;
+            padding: 0 20px;
+            gap: 10px;
+        }
+
+        .tab-button {
+            background: #f0f0f0;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #555;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease-in-out;
+            text-decoration: none;
+            /* Remove default underline */
+        }
+
+        .tab-button:hover {
+            background-color: #ddd;
+            color: #333;
+            transform: scale(1.05);
+        }
+
+        .tab-button.active {
+            background-color: #344f7e;
+            /* Blue background for active tab */
+            color: white;
+            /* White text for active tab */
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px 20px 0 20px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            will-change: opacity, transform;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #basicInfo.active {
+            animation: slideInLeft 0.4s ease-out forwards;
+        }
+
+        #projectInfo.active {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        #viewEmployees.active {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h3 {
+            text-align: left;
+            margin-bottom: 15px;
+            color: #344f7e;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        /* select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20448%22%20enable-background%3D%22new%200%200%20256%20448%22%3E%3Cpath%20fill%3D%22%23555%22%20d%3D%22M255.9%20168c0-4.2-1.6-7.9-4.5-10.9L131.9%2011.5c-3-3-6.9-4.5-10.9-4.5-4%200-7.9%201.5-10.9%204.5L4.5%20157.1c-3%203-4.5%206.7-4.5%2010.9s1.5%207.9%204.5%2010.9l10.9%2010.9c3%203%206.9%204.5%2010.9%204.5h218.2c4%200%207.9-1.5%2010.9-4.5l10.9-10.9c3-3%204.5-6.7%204.5-10.9z%22/%3E%3C/svg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 16px 8px;
+            padding-right: 30px;
+        } */
+
+        /* .form-group.hidden {
+            display: none;
+        } */
+
+        .basic-info-container {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .add-employee-btn {
+    margin-top: 30px;
+     background: linear-gradient(135deg, #344f7e 0%, #2980b8 100%);
+    color: white;
+    border: none;
+    padding: 10px 40px;
+    cursor: pointer;
+    border-radius: 8px;
+    width: fit-content;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+    display: block;
+    margin-left: auto;   /* Center horizontally */
+    margin-right: auto;  /* Center horizontally */
+    text-align: center;
+}
+
+        .add-employee-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.03);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        #employeeTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            opacity: 0;
+            transform: scale(0.98);
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        #viewEmployees.active #employeeTable {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #employeeTable th,
+        #employeeTable td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        #employeeTable th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        #employeeTable tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        #noEmployees {
+            margin-top: 20px;
+            font-style: italic;
+            color: #777;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        #viewEmployees.active #noEmployees {
+            opacity: 1;
+        }
+
+        .employee-details-container {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid purple;
+            border-radius: 10px;
+            background-color: white;
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .employee-details-container.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            color: #495057;
+           
+        }
+        .detail-row strong {
+            flex-shrink: 0;
+            width: 150px;
+            font-weight: bold;
+            color: #343a40; 
+        }
+        .detail-row span {
+            color: #6c757d;  
+        }
+        .action-buttons button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin-right: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .action-buttons button.delete {
+            background-color: #dc3545;
+        }
+
+        .action-buttons button:hover {
+            opacity: 0.8;
+        }
+
+        .action-buttons button:nth-child(1) { 
+            background-color: #28a745;  
+        }
+
+        /* Add icon styling for label and input fields */
+.label-icon {
+    margin-right: 7px;
+    color: #344f7e;
+    font-size: 1em;
+    vertical-align: middle;
+}
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.input-icon-wrapper i {
+    position: absolute;
+    left: 10px;
+    color: #2980b8;
+    font-size: 1.1em;
+    pointer-events: none;
+}
+.input-icon-wrapper input,
+.input-icon-wrapper select,
+.input-icon-wrapper textarea {
+    padding-left: 32px !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="tab-container">
+        <h2>HR Staff Management Form</h2>
+
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab('basicInfo')"
+                style="background-color: #007bff; color: white;">Employee Information</button>
+            <button class="tab-button" id="projectTabButton" style="display: none;"
+                onclick="openTab('projectInfo')">Project Assignment</button>
+            <button class="tab-button" onclick="openTab('viewEmployees')">View Employees</button>
+        </div>
+
+        <form id="employeeForm">
+            <div id="basicInfo" class="tab-content active">
+                <h3>Employee Information</h3>
+                <div class="basic-info-container">
+                    <label>
+                    Employee Name:
+                    </label>
+                    <div class="input-icon-wrapper">
+                        <!-- <i class="fas fa-user"></i> -->
+                        <input type="text" name="fullName" id="employeeName" placeholder="Enter Employee name" required>
+                    </div>
+                    <span id="employeeNameError" class="error-message" style="color:red"></span>
+
+                    <label>  
+                        Employee ID:
+                    </label>
+                    <div class="input-icon-wrapper">
+                        <!-- <i class="fas fa-id-badge"></i> -->
+                        <input type="text" name="employeeId" id="employeeId" placeholder="Enter Employee ID" required>
+                    </div>
+                    <span id="employeeIdError" class="error-message" style="color:red"></span>
+
+
+                    <label>
+                        Date of Joining:</label>
+                    <div class="input-icon-wrapper">
+                        <!-- <i class="fas fa-calendar-alt"></i> -->
+                        <input type="date" name="joiningDate" id="joiningDate" required>
+                    </div>
+                    <span id="joiningDateError" class="error-message" style="color:red"></span>
+                    <label>
+                       Designation:</label>
+                    <div class="input-icon-wrapper">
+                        <!-- <i class="fas fa-briefcase"></i> -->
+                        <select name="designation" required id="designation">
+                            <option value="">-- Select --</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="HR Manager">HR Manager</option>
+                            <option value="Team Lead">Team Lead</option>
+                            <option value="Business Analyst">Business Analyst</option>
+                            <option value="QA Engineer">QA Engineer</option>
+                        </select>
+                    </div>
+
+                    <label> Department:</label>
+                    <div class="input-icon-wrapper">
+                        <!-- <i class="fas fa-building"></i> -->
+                        <select name="department" required id="department">
+                            <option value="">-- Select --</option>
+                            <option value="Technology">Information Technology</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Sales">Sales</option>
+                        </select>
+                    </div>
+
+                    <label>Employment Type:</label>
+                    <div class="input-icon-wrapper">
+                        <!-- <i class="fas fa-user-tag"></i> -->
+                        <select name="employmentType" id="employmentType" onchange="updateEmploymentLevel()" required>
+                            <option value="">-- Select --</option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Intern">Intern</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group hidden" id="employmentLevelGroup">
+                        <label> Employee Level:</label>
+                        <div class="input-icon-wrapper">
+                            <!-- <i class="fas fa-level-up-alt"></i> -->
+                            <select name="employmentLevel" id="employmentLevel" onchange="showStatusField()">
+                                <option value="">-- Select --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group hidden" id="statusGroup">
+                        <label> Status:</label>
+                        <div class="input-icon-wrapper">
+                            <!-- <i class="fas fa-toggle-on"></i> -->
+                            <select name="status" id="status" onchange="handleStatusChange()" required>
+                                <option value="">-- Select --</option>
+                                <option value="Active">Active</option>
+                                <option value="Bench">Bench</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="hidden" id="editIndex">
+                </div>
+            </div>
+
+            <div id="projectInfo" class="tab-content">
+                <h3>Project Assignment</h3>
+                <label>
+                    Project Name:</label>
+                <div class="input-icon-wrapper">
+                    <!-- <i class="fas fa-project-diagram"></i> -->
+                    <input type="text" name="projectName" placeholder="Enter Project Name" id="projectName" required>
+                </div>
+                <span class="error-message" style="color:red"></span>
+
+                <label> Role in Project:</label>
+                <div class="input-icon-wrapper">
+                    <!-- <i class="fas fa-user-briefcase"></i> -->
+                    <select name="projectRole" id="projectRole">
+                        <option value="">-- Select --</option>
+                        <option value="Team Lead">Team Lead</option>
+                        <option value="Developer">Developer</option>
+                        <option value="Analyst">Analyst</option>
+                        <option value="Tester">Tester</option>
+                        <option value="Designer">Designer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <label>
+                    Project Status:</label>
+                <div class="input-icon-wrapper">
+<!-- <i class="fas fa-tasks"></i> -->
+                    <select name="projectStatus">
+                        <option value="">-- Select --</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        <div id="viewEmployees" class="tab-content">
+            <h3>Employee Details</h3>
+            <table id="employeeTable">
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Employee ID</th>
+                        <th>Joining Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <p id="noEmployees" style="display:none;">No employees added yet.</p>
+        </div>
+
+        <button class="add-employee-btn" onclick="addEmployee()">Submit</button>
+
+        <div id="employeeDetailsContainer" class="employee-details-container">
+            <h3>Employee Full Details</h3>
+            <div id="employeeDetails">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let storedData = JSON.parse(localStorage.getItem("staffing")) || [];
+        const employeeForm = document.getElementById('employeeForm');
+        const employeeTableBody = document.querySelector('#employeeTable tbody');
+        const noEmployeesMessage = document.getElementById('noEmployees');
+        const addEmployeeButton = document.querySelector('.add-employee-btn');
+        const projectTabButton = document.getElementById('projectTabButton');
+        const projectInfoTab = document.getElementById('projectInfo');
+        const employeeDetailsContainer = document.getElementById('employeeDetailsContainer');
+        const employeeDetailsDiv = document.getElementById('employeeDetails');
+        const editIndexInput = document.getElementById('editIndex');
+        let editingIndex = -1;
+
+        function openTab(tabId) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabButtons = document.querySelectorAll('.tab-button');
+            employeeDetailsContainer.classList.remove('active');
+
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const clickedButton = Array.from(tabButtons).find(button => button.textContent.toLowerCase().includes(tabId.replace('Info', '').replace('Employees', '').trim()));
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+                // Apply background color to the active tab button
+                tabButtons.forEach(btn => {
+                    btn.style.backgroundColor = '#f0f0f0';
+                    btn.style.color = '#555';
+                });
+                clickedButton.style.backgroundColor = '#007bff';
+                clickedButton.style.color = 'white';
+            }
+
+            if (tabId === 'viewEmployees') {
+                addEmployeeButton.style.display = 'none';
+                renderEmployeeTable();
+            } else {
+                addEmployeeButton.style.display = 'block';
+            }
+        }
+
+        function updateEmploymentLevel() {
+            const employmentType = document.getElementById('employmentType').value;
+            const employmentLevelGroup = document.getElementById('employmentLevelGroup');
+            const employmentLevelSelect = document.getElementById('employmentLevel');
+            const statusGroup = document.getElementById('statusGroup');
+            const projectTabButton = document.getElementById('projectTabButton');
+            const projectInfoTab = document.getElementById('projectInfo');
+
+            if (!employmentType) {
+                employmentLevelGroup.classList.add('hidden');
+                statusGroup.classList.add('hidden');
+                projectTabButton.style.display = 'none';
+                projectInfoTab.classList.remove('active');
+                return;
+            }
+
+            employmentLevelGroup.classList.remove('hidden');
+            employmentLevelSelect.innerHTML = '<option value="">-- Select --</option>';
+
+            let options = [];
+            if (employmentType === 'Full-Time') {
+                options = ['Junior', 'Mid', 'Senior', 'Lead'];
+            } else if (employmentType === 'Intern') {
+                options = ['Trainee', 'Intern'];
+            } else if (employmentType === 'Contract') {
+                options = ['Associate', 'Consultant'];
+            }
+
+            options.forEach(option => {
+                const newOption = document.createElement('option');
+                newOption.value = option;
+                newOption.textContent = option;
+                employmentLevelSelect.appendChild(newOption);
+            });
+
+            projectTabButton.style.display = 'none';
+            projectInfoTab.classList.remove('active');
+        }
+
+        function showStatusField() {
+            const employmentLevelSelect = document.getElementById('employmentLevel');
+            const statusGroup = document.getElementById('statusGroup');
+            const projectTabButton = document.getElementById('projectTabButton');
+            const projectInfoTab = document.getElementById('projectInfo');
+
+            if (employmentLevelSelect.value) {
+                statusGroup.classList.remove('hidden');
+            } else {
+                statusGroup.classList.add('hidden');
+                projectTabButton.style.display = 'none';
+                projectInfoTab.classList.remove('active');
+            }
+        }
+
+        window.onload = () => {
+            updateEmploymentLevel();
+            renderEmployeeTable(); 
+            const initialActiveButton = document.querySelector('.tab-button.active');
+            if (initialActiveButton) {
+                initialActiveButton.style.backgroundColor = '#007bff';
+                initialActiveButton.style.color = 'white';
+            }
+        };
+
+        function handleStatusChange() {
+            const status = document.getElementById('status').value;
+            const projectTabButton = document.getElementById('projectTabButton');
+            const projectInfoTab = document.getElementById('projectInfo');
+
+            if (status === 'Active') {
+                projectTabButton.style.display = 'inline-block';
+                openTab('projectInfo');
+            } else {
+                projectTabButton.style.display = 'none';
+                projectInfoTab.classList.remove('active');
+            }
+        }
+
+        function addEmployee() {
+            if (employeeForm.checkValidity()) {
+                const formData = new FormData(employeeForm);
+                const employee = {};
+                for (const [key, value] of formData.entries()) {
+                    employee[key] = value;
+                }
+
+                if (editingIndex !== -1) {
+                    storedData[editingIndex] = employee;
+                    editingIndex = -1;
+                    addEmployeeButton.textContent = '+ Add Employee';
+                } else {
+                    storedData.push(employee);
+                }
+
+                localStorage.setItem("staffing", JSON.stringify(storedData));
+                employeeForm.reset();
+                document.getElementById('employmentLevelGroup').classList.add('hidden');
+                document.getElementById('statusGroup').classList.add('hidden'); 
+                document.getElementById('employmentType').selectedIndex = 0;
+                document.getElementById('employmentLevel').innerHTML = '<option value="">-- Select --</option>';
+                document.getElementById('status').innerHTML = '<option value="">-- Select --</option><option value="Active">Active</option><option value="Bench">Bench</option>';
+                projectTabButton.style.display = 'none';
+                projectInfoTab.classList.remove('active');
+                openTab('viewEmployees');
+            } else {
+                alert('Please fill in all required fields in the Basic Information tab.');
+                openTab('basicInfo');
+            }
+        }
+
+        function renderEmployeeTable() {
+            employeeTableBody.innerHTML = '';
+            if (storedData.length > 0) {
+                noEmployeesMessage.style.display = 'none';
+                employeeTable.style.display = 'table';
+                storedData.forEach((employee, index) => {
+                    const row = employeeTableBody.insertRow();
+                    row.insertCell().textContent = employee.fullName;
+                    row.insertCell().textContent = employee.employeeId;
+                    row.insertCell().textContent = employee.joiningDate;
+                    row.insertCell().textContent = employee.status || '-';
+                    const actionsCell = row.insertCell();
+                    actionsCell.classList.add('action-buttons');
+
+                    const viewDetailsButton = document.createElement('button');
+                    viewDetailsButton.textContent = 'View Details';
+                    viewDetailsButton.addEventListener('click', () => showEmployeeDetails(index));
+                    actionsCell.appendChild(viewDetailsButton);
+
+                    const editButton = document.createElement('button');
+                    editButton.textContent = 'Edit';
+                    editButton.addEventListener('click', () => editEmployee(index));
+                    actionsCell.appendChild(editButton);
+
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'Delete';
+                    deleteButton.classList.add('delete');
+                    deleteButton.addEventListener('click', () => deleteEmployee(index));
+                    actionsCell.appendChild(deleteButton);
+                });
+            } else {
+                employeeTable.style.display = 'none';
+                noEmployeesMessage.style.display = 'block';
+            }
+        }
+
+        function showEmployeeDetails(index) {
+            const employee = storedData[index];
+            employeeDetailsDiv.innerHTML = '';
+            if (employee) {
+                for (const key in employee) {
+                    if (employee.hasOwnProperty(key)) {
+                        const detailRow = document.createElement('div');
+                        detailRow.classList.add('detail-row');
+                        const strongElement = document.createElement('strong');
+                        strongElement.textContent = key.replace(/([A-Z])/g, ' $1').trim() + ':';
+                        const spanElement = document.createElement('span');
+                        spanElement.textContent = employee[key] || '-';
+                        detailRow.appendChild(strongElement);
+                        detailRow.appendChild(spanElement);
+                        employeeDetailsDiv.appendChild(detailRow);
+                    }
+                }
+                employeeDetailsContainer.classList.add('active');
+            } else {
+                employeeDetailsContainer.classList.remove('active');
+            }
+        }
+
+        function editEmployee(index) {
+            editingIndex = index;
+            const employee = storedData[index];
+            openTab('basicInfo');
+            addEmployeeButton.textContent = 'Update Employee';
+
+            // Populate the form with employee data
+            for (const key in employee) {
+                if (employeeForm.elements[key]) {
+                    employeeForm.elements[key].value = employee[key];
+                }
+            }
+
+            // Manually trigger updates for dependent fields
+            document.getElementById('employmentType').dispatchEvent(new Event('change'));
+            setTimeout(() => {
+                document.getElementById('employmentLevel').value = employee.employmentLevel || '';
+                document.getElementById('employmentLevel').dispatchEvent(new Event('change'));
+                document.getElementById('status').value = employee.status || '';
+                document.getElementById('status').dispatchEvent(new Event('change'));
+                if (employee.status === 'Active') {
+                    document.getElementById('projectTabButton').style.display = 'inline-block';
+                    openTab('projectInfo');
+                } else {
+                    document.getElementById('projectTabButton').style.display = 'none';
+                    document.getElementById('projectInfo').classList.remove('active');
+                }
+            }, 100); // Small delay to ensure dependent fields are rendered
+        }
+
+        function deleteEmployee(index) {
+            if (confirm('Do you want to delete this employee?')) {
+                storedData.splice(index, 1);
+                localStorage.setItem("staffing", JSON.stringify(storedData));
+                renderEmployeeTable();
+                employeeDetailsContainer.classList.remove('active');
+            }
+        }
+        // Employee Name Validation
+        const employeeNameInput = document.getElementById("employeeName");
+        const employeeNameError = document.getElementById("employeeNameError");
+
+        employeeNameInput.addEventListener("keypress", function (e) {
+            const char = String.fromCharCode(e.which);
+            if (!/^[A-Za-z\s]$/.test(char) || employeeNameInput.value.length >= 30) {
+                e.preventDefault();
+            }
+        });
+
+        employeeNameInput.addEventListener("input", function () {
+            const value = this.value.trim();
+            if (value.length < 5) {
+                employeeNameError.textContent = "Employee name must be at least 5 characters.";
+                employeeNameError.style.display = "block";
+            } else if (value.length > 30) {
+                employeeNameError.textContent = "Employee name cannot exceed 30 characters.";
+                employeeNameError.style.display = "block";
+            } else {
+                employeeNameError.textContent = "";
+                employeeNameError.style.display = "none";
+            }
+        });
+
+        // Employee ID Validation
+        const employeeIdInput = document.getElementById("employeeId");
+        const employeeIdError = document.getElementById("employeeIdError");
+
+        employeeIdInput.addEventListener("input", function () {
+            let value = this.value.toUpperCase();
+            if (!value.startsWith("ATS0")) {
+                value = "ATS0" + value.replace(/[^0-9]/g, "");
+            }
+            const prefix = "ATS0";
+            const suffix = value.slice(4).replace(/[^0-9]/g, "");
+            this.value = prefix + suffix.slice(0, 3);
+            validateEmployeeId();
+        });
+
+        function validateEmployeeId() {
+            const value = employeeIdInput.value;
+            const validPattern = /^ATS0\d{3}$/;
+            const isZero = value === "ATS000";
+            if (!validPattern.test(value) || isZero) {
+                employeeIdError.textContent = isZero
+                    ? "Employee ID cannot be 'ATS000'."
+                    : "Employee ID must be in the format 'ATS0XXX' (3 digits).";
+                employeeIdError.style.display = "block";
+                employeeIdInput.classList.add("invalid");
+                return false;
+            } else {
+                employeeIdError.textContent = "";
+                employeeIdError.style.display = "none";
+                employeeIdInput.classList.remove("invalid");
+                return true;
+            }
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            // Date of Joining Date Validation
+            const joiningDateInput = document.getElementById("joiningDate");
+            const joiningDateError = document.getElementById("joiningDateError");
+
+            function restrictYearInput(inputElement) {
+                inputElement.addEventListener("input", function () {
+                    let [year, month = "", day = ""] = this.value.split("-");
+                    if (year.length > 4) {
+                        year = year.slice(0, 4);
+                        this.value = `<span class="math-inline">\{year\}\-</span>{month}-${day}`;
+                    }
+                });
+            }
+
+            function validateJoiningDate() {
+                const today = new Date().toISOString().split("T")[0];
+                const selectedDate = new Date(joiningDateInput.value);
+                const currentDate = new Date(today);
+
+                if (joiningDateInput.value && selectedDate > currentDate) {
+                    joiningDateError.textContent = "Joining date cannot be in the future.";
+                    joiningDateError.style.display = "block";
+                    joiningDateInput.classList.add("invalid");
+                } else {
+                    joiningDateError.style.display = "none";
+                    joiningDateInput.classList.remove("invalid");
+                }
+            }
+
+            restrictYearInput(joiningDateInput);
+            joiningDateInput.addEventListener("change", validateJoiningDate);
+        });
+        // Project Name Validation
+        const projectNameInput = document.querySelector('input[name="projectName"]');
+        const projectNameError = projectNameInput.nextElementSibling; // Get the next sibling (the error span)
+
+        projectNameInput.addEventListener("keypress", function (e) {
+            const char = String.fromCharCode(e.which);
+            if (!/^[A-Za-z\s]$/.test(char) || projectNameInput.value.length >= 50) {
+                e.preventDefault();
+            }
+        });
+
+        projectNameInput.addEventListener("input", function () {
+            const value = this.value.trim();
+            if (value.length < 5) {
+                projectNameError.textContent = "Project name must be at least 5 characters.";
+                projectNameError.style.display = "block";
+            } else if (value.length > 50) {
+                projectNameError.textContent = "Project name cannot exceed 50 characters.";
+                projectNameError.style.display = "block";
+            } else {
+                projectNameError.textContent = "";
+                projectNameError.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

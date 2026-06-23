@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employee Promotion Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      /* background: #f2f6fc; */
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      max-width: 1100px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      background: linear-gradient(135deg, #1d3557, #457b9d);
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 24px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+
+    #empNameDisplay {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #457b9d;
+      min-height: 22px;
+    }
+
+    button {
+      background: #457b9d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 30%;
+      display: block;
+      margin: 0 auto 20px auto;
+      transition: background 0.3s ease;
+    }
+
+    button i {
+      margin-right: 8px;
+    }
+
+    button:hover {
+      background: #1d3557;
+    }
+
+    .details-container {
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 20px;
+      box-sizing: border-box;
+      color: #1d3557;
+      width: 80%;
+      margin: 0 auto 20px auto;
+    }
+
+    .record-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .record-card h3 {
+      text-align: center;
+      color: #1d3557;
+      margin-bottom: 15px;
+      font-size: 20px;
+      background: #ddebf7;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .detail-row {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: #333;
+      display: inline-block;
+      width: 170px;
+    }
+
+    .detail-icon {
+      margin-right: 6px;
+      color: #457b9d;
+    }
+
+    .no-record {
+      color: #d00000;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .close-btn {
+      background-color: #e63946;
+      margin: 0 auto;
+      display: block;
+      width: 150px;
+    }
+
+    .close-btn:hover {
+      background-color: #c9182b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1><i class="fas fa-chart-line"></i>  Employee Promotion Lookup</h1>
+
+    <label for="empIdSearch"><i class="fas fa-id-badge"></i> Employee ID</label>
+    <input type="text" id="empIdSearch" placeholder="Enter Employee ID" />
+
+    <label for="empNameSearch"><i class="fas fa-user"></i> Employee Name</label>
+    <input type="text" id="empNameSearch" placeholder="Enter Employee Name" />
+
+    <button id="viewDetailsBtn" disabled><i class="fas fa-eye"></i>View Details</button>
+
+    <div id="details" class="details-container" style="display:none;"></div>
+
+    <button id="closeBtn" class="close-btn" style="display:none;"><i class="fas fa-times-circle"></i> Close</button>
+
+    <div id="noRecordMsg" class="no-record" style="display:none;">No promotion records found for this employee.</div>
+  </div>
+
+  <script>
+    const empIdInput = document.getElementById('empIdSearch');
+    const empNameInput = document.getElementById('empNameSearch');
+    const viewBtn = document.getElementById('viewDetailsBtn');
+    const detailsDiv = document.getElementById('details');
+    const closeBtn = document.getElementById('closeBtn');
+    const noRecordMsg = document.getElementById('noRecordMsg');
+
+    function enableViewButtonIfMatch() {
+      const empId = empIdInput.value.trim().toLowerCase();
+      const empName = empNameInput.value.trim().toLowerCase();
+      detailsDiv.style.display = 'none';
+      closeBtn.style.display = 'none';
+      noRecordMsg.style.display = 'none';
+      viewBtn.disabled = true;
+
+      if (!empId && !empName) return;
+
+      const records = JSON.parse(localStorage.getItem('promotionRecords') || '[]');
+
+      const empRecord = records.find(rec => {
+        return (rec.empId && rec.empId.toLowerCase() === empId) ||
+               (rec.empName && rec.empName.toLowerCase() === empName);
+      });
+
+      if (empRecord) {
+        viewBtn.disabled = false;
+      }
+    }
+
+    empIdInput.addEventListener('input', enableViewButtonIfMatch);
+    empNameInput.addEventListener('input', enableViewButtonIfMatch);
+
+    viewBtn.addEventListener('click', () => {
+      const empId = empIdInput.value.trim().toLowerCase();
+      const empName = empNameInput.value.trim().toLowerCase();
+
+      if (!empId && !empName) return;
+
+      const records = JSON.parse(localStorage.getItem('promotionRecords') || '[]');
+
+      const empRecords = records.filter(rec => {
+        return (empId && rec.empId && rec.empId.toLowerCase() === empId) ||
+               (empName && rec.empName && rec.empName.toLowerCase() === empName);
+      });
+
+      if (empRecords.length === 0) {
+        detailsDiv.style.display = 'none';
+        closeBtn.style.display = 'none';
+        noRecordMsg.style.display = 'block';
+        return;
+      }
+
+      noRecordMsg.style.display = 'none';
+      detailsDiv.style.display = 'block';
+      closeBtn.style.display = 'block';
+
+      let html = '';
+      empRecords.forEach((rec, index) => {
+        html += `
+          <div class="record-card">
+            <h3>Promotion Record</h3>
+
+            <div class="detail-row"><i class="fas fa-id-card detail-icon"></i><span class="detail-label">Employee ID:</span> ${rec.empId || '-'}</div>
+            <div class="detail-row"><i class="fas fa-user detail-icon"></i><span class="detail-label">Employee Name:</span> ${rec.empName || '-'}</div>
+            <div class="detail-row"><i class="fas fa-briefcase detail-icon"></i><span class="detail-label">Current Designation:</span> ${rec.currentDesignation || '-'}</div>
+            <div class="detail-row"><i class="fas fa-arrow-up detail-icon"></i><span class="detail-label">New Designation:</span> ${rec.newDesignation || '-'}</div>
+            <div class="detail-row"><i class="fas fa-money-bill detail-icon"></i><span class="detail-label">Old Salary:</span> ₹${rec.oldSalary ? rec.oldSalary.toLocaleString() : '-'}</div>
+            <div class="detail-row"><i class="fas fa-sack-dollar detail-icon"></i><span class="detail-label">New Salary:</span> ₹${rec.newSalary ? rec.newSalary.toLocaleString() : '-'}</div>
+            <div class="detail-row"><i class="fas fa-calendar-alt detail-icon"></i><span class="detail-label">Promotion Date:</span> ${rec.promotionDate || '-'}</div>
+            <div class="detail-row"><i class="fas fa-info-circle detail-icon"></i><span class="detail-label">Promotion Basis:</span> ${rec.promotionBasis || '-'}</div>
+            <div class="detail-row"><i class="fas fa-comments detail-icon"></i><span class="detail-label">Remarks:</span> ${rec.remarks || '-'}</div>
+            <div class="detail-row"><i class="fas fa-gift detail-icon"></i><span class="detail-label">Bonus:</span> ${rec.bonus || '-'}</div>
+            <div class="detail-row"><i class="fas fa-chart-line detail-icon"></i><span class="detail-label">Increment:</span> ${rec.incrementPercent || '-'}</div>
+          </div>
+        `;
+      });
+
+      detailsDiv.innerHTML = html;
+    });
+
+    closeBtn.addEventListener('click', () => {
+      detailsDiv.style.display = 'none';
+      closeBtn.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>

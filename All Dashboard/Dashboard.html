@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <title>Enhanced Employee Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+     
+      overflow: hidden;
+      height: 100vh;
+      transition: all 0.3s ease; /* For smooth transition on sidebar collapse */
+    }
+
+    /* Sidebar - Enhanced with new gradient */
+    .sidebar {
+      width: 200px;      /* Reduced from 280px */
+      min-width: 100px;
+     background: linear-gradient(to right, #7ba4f1, #4b7dd2);
+
+      color: #ffffff;
+      padding: 25px 15px;
+      display: flex;
+      flex-direction: column;
+      animation: slideIn 0.8s ease;
+      height: 100vh;
+      overflow-y: auto;
+      scrollbar-width: none;      /* Firefox */
+      -ms-overflow-style: none;   /* IE and Edge */
+      transition: width 0.3s ease; /* For smooth transition on sidebar collapse */
+    }
+
+    .sidebar::-webkit-scrollbar {
+      display: none;              /* Chrome, Safari, Opera */
+    }
+
+    .logo {
+      width:85%;
+      margin-bottom:15px;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .logo img {
+      width: 100%;
+      max-width: 130px;
+      border-radius: 12px;
+      animation: fadeIn 1s ease-in-out;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .profile {
+      text-align: left;           /* Align text to the left */
+      margin-bottom: 30px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;    /* Move content to the left */
+      justify-content: flex-start;
+      gap: 2px;
+    }
+
+    .profile h5,
+    .profile p {
+      text-align: left;
+      margin: 0;
+      padding: 0;
+      word-break: break-all;      /* Ensures long text wraps */
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 0 0 0; /* Remove side padding */
+    }
+
+    .sidebar-btn {
+      padding: 14px 20px;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0; /* Remove gap between icon and text */
+      position: relative;
+      overflow: hidden;
+      justify-content: flex-start;
+      padding-left: 0;
+    }
+
+   .sidebar-btn {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.sidebar-btn i {
+  margin-right: 8px;   /* Space between icon and text */
+  margin-left: 4px;    /* Space from the left edge */
+  min-width: 22px;
+  text-align: center;
+  display: inline-block;
+}
+
+.sidebar-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-2px); /* Moves button slightly left */
+}
+
+.sidebar-btn.active {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 3px 0 0 #fff;
+  font-weight: 400;
+}
+
+
+    .submenu {
+      margin: 5px 0 10px 10px;
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: max-height 0.4s cubic-bezier(.4,0,.2,1), opacity 0.4s;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+      padding-left:5px;
+    }
+
+    .sidebar .submenu[style*="display: flex"] {
+      max-height: 500px;
+      opacity: 1;
+      margin-bottom: 10px;
+    }
+
+    .submenu-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.9rem;
+      text-align: left;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0; /* Remove gap between icon and text */
+      justify-content: flex-start;
+      padding-left: 0;
+    }
+
+    .submenu-btn i {
+      font-size: 0.8rem;
+      width: 20px;
+      text-align: center;
+      margin-right: 6px;
+    }
+
+    .submenu-btn:hover,
+    .submenu-btn:focus {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      transform: translateX(2px);
+    }
+
+    .submenu-btn:active::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 0; height: 0;
+      background: rgba(255,255,255,0.3);
+      border-radius: 100%;
+      transform: translate(-50%, -50%);
+      animation: ripple 0.5s linear;
+      z-index: 1;
+    }
+    @keyframes ripple {
+      to {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+      }
+    }
+
+    /* Main Container */
+    .main {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1.5s ease;
+      height: 100vh;
+      box-sizing: border-box;
+      overflow: hidden;
+      transition: margin-left 0.3s ease; /* For smooth transition on sidebar collapse */
+    }
+
+    /* Top bar - Enhanced */
+    .topbar {
+      display: flex;
+      justify-content: flex-start; /* Align items to the left */
+      align-items: center;
+      gap: 12px;                   /* Less gap between toggle and search bar */
+      margin-bottom: 25px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 15px 25px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .menu-toggle {
+      margin-right: 0; /* Remove extra space */
+    }
+
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 420px;  /* Wider and more prominent */
+      min-width: 220px;
+      background: #f1f5fa;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(58,123,213,0.07);
+      padding: 0 18px;
+      margin-left: 0;    /* No extra margin */
+    }
+
+    .search-bar .search-icon {
+      position: absolute;
+      left: 22px;
+      color: #3a7bd5;
+      font-size: 1.1rem;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .search-bar input {
+      padding: 10px 16px 10px 44px;
+      border: none;
+      border-radius: 30px;
+      width: 100%;
+      font-size: 1.08rem;
+      outline: none;
+      background: transparent;
+      color: #2c3e50;
+      transition: box-shadow 0.2s;
+    }
+
+    .search-bar input:focus {
+      box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.18);
+      background: #eaf1fb;
+    }
+
+    .top-icons {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f5fa;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      transition: box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(58,123,213,0.07);
+    }
+
+    .icon-btn:hover {
+      background: #eaf1fb;
+      box-shadow: 0 4px 16px rgba(58,123,213,0.13);
+    }
+
+    .icon-btn i.fa-bell {
+      color: #ff9800; /* Orange for notifications */
+    }
+    .icon-btn i.fa-envelope {
+      color: #007bff; /* Blue for messages */
+    }
+    .icon-btn i.fa-user-circle {
+      color: #4caf50; /* Green for profile */
+    }
+    .icon-btn i.fa-cog {
+      color: #9c27b0; /* Purple for settings */
+    }
+    .icon-btn i.fa-question-circle {
+      color: #e91e63; /* Pink for help */
+    }
+
+    .icon-btn i {
+      font-size: 1.3rem;
+      transition: color 0.2s;
+    }
+
+    .icon-btn:hover i {
+      filter: brightness(1.2);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: #ff6b6b;
+      color: white;
+      font-size: 0.75rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      pointer-events: none;
+      z-index: 2;
+      padding: 0;
+      line-height: 1;
+    }
+
+    /* Content container - Enhanced */
+    .content {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      flex: 1;
+      animation: slideUp 0.8s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .welcome-container {
+      text-align: center;
+      padding: 30px 20px;
+      margin: 20px 0;
+    }
+
+    .welcome-container h2 {
+      font-size: 2.2rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .welcome-container p {
+      font-size: 1.1rem;
+      color: #4b5563;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.3s ease;
+      border: 1px solid #f1f5f9;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card i {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-card h3 {
+      font-size: 1.8rem;
+      color: #2c3e50;
+      font-weight: 700;
+    }
+
+    .stat-card p {
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .no-bg {
+      background: #ffffff !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Menu Toggle Button */
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: #4b5563;
+      font-size: 1.4rem;
+      cursor: pointer;
+      margin-right: 15px; /* Space between toggle and search bar */
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      color: #3a7bd5;
+      transform: scale(1.1);
+    }
+
+    /* Styles for collapsed sidebar */
+    body.collapsed .sidebar {
+      width: 0;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    body.collapsed .sidebar .logo,
+    body.collapsed .sidebar .profile,
+    body.collapsed .sidebar .menu {
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 240px;
+      }
+      
+      .search-bar {
+        max-width: 500px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        border-radius: 0 0 20px 20px;
+      }
+      
+      .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .sidebar-btn {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .main {
+        padding: 15px;
+      }
+      
+      .topbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .search-bar {
+        width: 100%;
+      }
+      
+      .content {
+        padding: 20px;
+      }
+
+      body.collapsed .sidebar {
+        width: 100%;
+        height: 0;
+        padding: 0;
+      }
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from {
+        transform: translateX(-100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0 }
+      to { opacity: 1 }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="c:\Users\saishma odnala\Downloads\logo.png" alt="Logo" />
+    </div>
+    <div class="profile">
+      <h5>Emp Name: Saishma</h5>
+      <p>Emp ID: ATS0155</p>
+    </div>
+    <div class="menu">
+      <button class="sidebar-btn active" data-section="Dashboard"><i class="fas fa-home"></i> Dashboard</button>
+      <button class="sidebar-btn" id="empServicesBtn" data-section="Employee Services"><i class="fas fa-briefcase"></i> Emp Services</button>
+      <div class="submenu" id="empSubmenu" style="display:none;">
+        <button class="submenu-btn"><i class="fas fa-sign-out-alt"></i> OFF Boarding</button>
+        <button class="submenu-btn"><i class="fas fa-sign-in-alt"></i> ON Boarding</button>
+        <button class="submenu-btn"><i class="fas fa-calendar-check"></i> Attendance</button>
+        <button class="submenu-btn"><i class="fas fa-umbrella-beach"></i> Leave Approval</button>
+        <button class="submenu-btn"><i class="fas fa-laptop"></i> Asset Request</button>
+        <button class="submenu-btn"><i class="fas fa-chart-line"></i> Career Progression</button>
+        <button class="submenu-btn"><i class="fas fa-file-invoice"></i> Claim Software</button>
+        <button class="submenu-btn"><i class="fas fa-star"></i> Appraisal Type</button>
+        <button class="submenu-btn"><i class="fas fa-money-bill-wave"></i> Bonus & Increment</button>
+        <button class="submenu-btn"><i class="fas fa-file-contract"></i> Payslip</button>
+      </div>
+      <button class="sidebar-btn" id="hrServicesBtn" data-section="HR Services"><i class="fas fa-user-tie"></i> HR Services</button>
+      <div class="submenu" id="hrSubmenu" style="display:none;">
+        <button class="submenu-btn"><i class="fas fa-sign-out-alt"></i> OFF Boarding</button>
+        <button class="submenu-btn"><i class="fas fa-sign-in-alt"></i> ON Boarding</button>
+        <button class="submenu-btn"><i class="fas fa-umbrella-beach"></i> Leave Approval</button>
+        <button class="submenu-btn"><i class="fas fa-users"></i> HR Staff Management</button>
+        <button class="submenu-btn"><i class="fas fa-laptop"></i> Asset Request</button>
+        <button class="submenu-btn"><i class="fas fa-chart-line"></i> Career Progression</button>
+        <button class="submenu-btn"><i class="fas fa-file-invoice"></i> Claim Software</button>
+        <button class="submenu-btn"><i class="fas fa-star"></i> Appraisal Type</button>
+        <button class="submenu-btn"><i class="fas fa-money-bill-wave"></i> Bonus & Increment</button>
+        <button class="submenu-btn"><i class="fas fa-file-contract"></i> Payslip</button>
+        
+      </div>
+      <button class="sidebar-btn"><i class="fas fa-cog"></i> Settings</button>
+      <button class="sidebar-btn"><i class="fas fa-question-circle"></i> Help</button>
+      <button class="sidebar-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="menu-toggle" id="menuToggle" title="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="search-bar">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search employees, documents....." />
+      </div>
+      <div class="top-icons">
+        <span class="icon-btn" title="Notifications">
+          <i class="fas fa-bell"></i>
+        </span>
+        <span class="icon-btn" title="Messages">
+          <i class="fas fa-envelope"></i> 
+        </span>
+        <!-- <span class="icon-btn" title="Profile">
+          <i class="fas fa-user-circle"></i>
+        </span> -->
+        <span class="icon-btn" title="Settings">
+          <i class="fas fa-cog"></i>
+        </span>
+        <span class="icon-btn" title="Help">
+          <i class="fas fa-question-circle"></i>
+        </span>
+         <span class="icon-btn" title="Profile">
+          <i class="fas fa-user-circle"></i>
+        </span>
+      </div>
+    </div>
+
+    <div class="content" id="mainContent">
+      <div class="welcome-container">
+        <h2>Welcome to Your Dashboard</h2>
+        <p>Manage your HR tasks, view employee information..This dashboard provides real-time insights and tools to streamline your HR&EMPLOYEE Operations.</p>
+      </div>
+      
+     
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar button active state
+    const sidebarButtons = document.querySelectorAll('.sidebar-btn');
+    const empServicesBtn = document.getElementById('empServicesBtn');
+    const hrServicesBtn = document.getElementById('hrServicesBtn');
+    const empSubmenu = document.getElementById('empSubmenu');
+    const hrSubmenu = document.getElementById('hrSubmenu');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const body = document.body;
+
+    // Toggle sidebar functionality
+    menuToggle.addEventListener('click', () => {
+      body.classList.toggle('collapsed');
+    });
+
+
+    sidebarButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Skip if it's a submenu button
+        if(btn.classList.contains('submenu-btn')) return;
+        
+        sidebarButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Hide all submenus
+        empSubmenu.style.display = 'none';
+        hrSubmenu.style.display = 'none';
+
+        // Show submenu if Employee or HR Services
+        if (btn === empServicesBtn) {
+          empSubmenu.style.display = 'flex';
+        } else if (btn === hrServicesBtn) {
+          hrSubmenu.style.display = 'flex';
+        }
+
+        // Change content title
+        const sectionName = btn.innerText.trim();
+        const content = document.getElementById('mainContent');
+        content.innerHTML = `
+          <div class="welcome-container">
+            <h2>${sectionName}</h2>
+            <p>Now viewing: ${sectionName} section. Select an option from the submenu to get started.</p>
+          </div>
+        `;
+      });
+    });
+
+    // Employee submenu click handler
+    document.querySelectorAll('#empSubmenu .submenu-btn').forEach(subBtn => {
+      subBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const content = document.getElementById('mainContent');
+        const text = subBtn.innerText.trim();
+        let src = '';
+        switch (text) {
+          case 'OFF Boarding':
+            src = 'offboarding/emp_offboarding.html'; break;
+          case 'ON Boarding':
+            src = 'Onboarding/onbording.html'; break;
+            case 'Attendance':
+          case 'Attendance Management':
+            src = 'AttandanceManagement/attendance_management.html'; break;
+          case 'Leave Approval':
+            src = 'leaveRequest/leave_request.html'; break;
+          case 'Asset Request':
+            src = 'Assests/emp_assest.html'; break;
+          case 'Career Progression':
+            src = 'carrerprogression/emp.html'; break;
+          case 'Claim Software':
+            src = 'claims/Employeeclaim.html'; break;
+          case 'Appraisal Type':
+            src = 'appraisal/view appraisal.html'; break;
+          case 'Bonus & Increment':
+            src = 'incrementBonus/employeeIncrement.html'; break;
+          case 'Payslip':
+            src = 'Payslip/emp_Payslip1.html'; break;
+          default:
+            src = '';
+        }
+        if (src) {
+          content.innerHTML = `
+            <iframe 
+              src="${src}"
+              style="width:100%;height:80vh;border:none;border-radius:10px;background:white;display:block;"
+              title="${text}"
+            ></iframe>
+          `;
+          content.classList.add('no-bg');
+        } else {
+          content.classList.remove('no-bg');
+          content.innerHTML = `<h2>${text}</h2><p>Now viewing: ${text} section.</p>`;
+        }
+      });
+    });
+
+    // HR submenu click handler
+    document.querySelectorAll('#hrSubmenu .submenu-btn').forEach(subBtn => {
+      subBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const content = document.getElementById('mainContent');
+        const text = subBtn.innerText.trim();
+        let src = '';
+        switch (text) {
+          case 'OFF Boarding':
+            src = 'offboarding/hr_offboarding.html'; break;
+          case 'ON Boarding':
+            src = 'Onboarding/hr_portal.html'; break;
+          
+          case 'Leave Approval':
+            src = 'leaveRequest/leave_approval.html'; break;
+          case 'HR Staff Management':
+            src = 'Staffing/staff.html'; break;
+          case 'Asset Request':
+            src = 'Assests/hr_assests.html'; break;
+          case 'Career Progression':
+            src = 'carrerprogression/hr.html'; break;
+          case 'Claim Software':
+            src = 'claims/claim_approval.html'; break;
+          case 'Appraisal Type':
+            src = 'appraisal/appraisal.html'; break;
+          case 'Bonus & Increment':
+            src = 'incrementBonus/hrincrement.html'; break;
+          case 'Payslip':
+            src = 'Payslip/hr_payslip.html'; break;
+          // case 'UPI Payment':
+          //   src = 'UPI Payemnt/UPIQR.html'; break;
+          default:
+            src = '';
+        }
+        if (src) {
+          content.innerHTML = `
+            <iframe 
+              src="${src}"
+              style="width:100%;height:80vh;border:none;border-radius:10px;background:transparent;display:block;"
+              title="${text}"
+            ></iframe>
+          `;
+          content.classList.add('no-bg');
+        } else {
+          content.classList.remove('no-bg');
+          content.innerHTML = `<h2>${text}</h2><p>Now viewing: ${text} section.</p>`;
+        }
+      });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        const content = document.getElementById('mainContent');
+        content.innerHTML = `
+          <div style="padding: 30px; text-align: center;">
+            <i class="fas fa-search" style="font-size: 4rem; color: #3a7bd5; margin-bottom: 20px;"></i>
+            <h2 style="font-size: 2rem; color: #2c3e50; margin-bottom: 15px;">Search Results</h2>
+            <p style="font-size: 1.1rem; color: #4b5563; max-width: 600px; margin: 0 auto;">
+              Showing results for: <strong>${searchInput.value}</strong>
+            </p>
+            <p style="margin-top: 20px; font-size: 1rem; color: #64748b;">
+              12 employee records, 5 documents, and 3 resources found
+            </p>
+          </div>
+        `;
+      }
+    });
+
+    // Notification icon click
+    // document.getElementById('notifyIcon').addEventListener('click', () => {
+    //   alert('You have 3 new notifications:\n\n- Payroll processed\n- New leave request\n- Team meeting reminder');
+    // });
+
+    // Profile icon click
+    document.getElementById('profileIcon').addEventListener('click', () => {
+      const content = document.getElementById('mainContent');
+      content.innerHTML = `
+        <div style="display: flex; flex-direction: column; align-items: center; padding: 40px;">
+          <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #3a7bd5, #00d2ff); 
+                display: flex; justify-content: center; align-items: center; margin-bottom:15px;">
+            <i class="fas fa-user" style="font-size: 1.2rem; color: white;"></i>
+          </div>
+          <h2 style="font-size: 1.8rem; color: #2c3e50; margin-bottom: 10px;">Saishma Odnala</h2>
+          <p style="font-size: 1.1rem; color: #4b5563; margin-bottom: 15px;">Emp ID: ATS0155</p>
+          
+          <div style="background: #f8fafc; border-radius: 16px; padding: 25px; width: 100%; max-width: 500px;">
+            <h3 style="font-size: 1.3rem; color: #2c3e50; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-info-circle" style="color: #3a7bd5;"></i> Account Information
+            </h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+              <div>
+                <p style="font-weight: 600; color: #4b5563; margin-bottom: 5px;">Department</p>
+                <p>Information Technology</p>
+              </div>
+              <div>
+                <p style="font-weight: 600; color: #4b5563; margin-bottom: 5px;">Join Date</p>
+                <p>Jan 15, 2020</p>
+              </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

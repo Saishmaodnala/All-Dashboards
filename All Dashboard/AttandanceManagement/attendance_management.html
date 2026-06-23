@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Management System</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f5;
+      margin: 0;
+      padding: 30px 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .attendance-container {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 100vh;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 2px solid #a78bfa;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2.page-title {
+     background: linear-gradient(135deg, #004aad 0%, #0073e6 100%);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 28px;
+      margin: 0 0 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .form-row label {
+      flex: 0 0 150px;
+      font-weight: bold;
+    }
+
+    .form-row input,
+    .form-row select {
+      flex: 1;
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    #status {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 3px;
+      text-align: center;
+      margin-bottom:20px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .btn-group button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease-in-out;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #punchInBtn {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    #punchInBtn:hover {
+      background-color: #43a047;
+    }
+
+    #punchOutBtn {
+      background-color: #f44336;
+      color: white;
+    }
+
+    #punchOutBtn:hover {
+      background-color: #e53935;
+    }
+
+    #logContainer {
+      margin-top: 5px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    #logContainer h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table th,
+    table td {
+      padding: 12px 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    table th {
+      background-color: #f3f4f6;
+      color: #333;
+    }
+
+    .log-in {
+      background-color: #ecfdf5;
+      color: #065f46;
+    }
+
+    .log-out {
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    .invalid {
+      color: red;
+      font-weight: bold;
+      margin-left: 150px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="attendance-container">
+    <h2 class="page-title"><i class="fas fa-clock"></i> Attendance Management</h2>
+
+    <form id="attendanceForm">
+      <div class="form-row">
+        <label for="employeeId">Employee ID:</label>
+        <input type="text" id="employeeId" required placeholder="--Enter Employee Id--" />
+      </div>
+      <div id="employeeIdError" class="invalid"></div>
+      <div class="form-row">
+        <label for="shift">Shift Timing:</label>
+        <select id="shift" required>
+          <option value="">Select Shift</option>
+          <option value="Morning (8 AM - 4 PM)">Morning (8 AM - 4 PM)</option>
+          <option value="Afternoon (12 PM - 8 PM)">Afternoon (12 PM - 8 PM)</option>
+          <option value="Night (8 PM - 4 AM)">Night (8 PM - 4 AM)</option>
+        </select>
+      </div>
+    </form>
+
+    <div id="status">Status: <span id="punchStatus">Not Punched In</span></div>
+
+    <div class="btn-group">
+      <button id="punchInBtn"><i class="fas fa-sign-in-alt"></i> Punch In</button>
+      <button id="punchOutBtn" disabled><i class="fas fa-sign-out-alt"></i> Punch Out</button>
+    </div>
+
+    <div id="logContainer">
+      <h3>Attendance Log</h3>
+      <table id="attendanceTable">
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Shift</th>
+            <th>Punch In</th>
+            <th>Punch Out</th>
+            <th>Date</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Logs will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const punchInBtn = document.getElementById("punchInBtn");
+    const punchOutBtn = document.getElementById("punchOutBtn");
+    const punchStatus = document.getElementById("punchStatus");
+    const idInput = document.getElementById("employeeId");
+    const shiftInput = document.getElementById("shift");
+    const attendanceTable = document.getElementById("attendanceTable").querySelector("tbody");
+    const employeeIdError = document.getElementById("employeeIdError");
+
+    let currentShift = "";
+    let punchInTime = "";
+    let punchInDate = "";
+    let currentEmployeeId = "";
+    let currentRow = null;
+
+    // Restrict input length to 7 digits for employee ID
+    idInput.addEventListener("input", () => {
+      if (idInput.value.length > 7) {
+        idInput.value = idInput.value.slice(0, 7);
+      }
+    });
+
+    function getCurrentTime() {
+      return new Date().toLocaleTimeString();
+    }
+
+    function getCurrentDate() {
+      return new Date().toLocaleDateString();
+    }
+
+    function getFormInfo() {
+      return {
+        id: idInput.value.trim(),
+        shift: shiftInput.value
+      };
+    }
+
+    function isFormValid() {
+      const employeeId = idInput.value.trim();
+      const shiftValid = shiftInput.value;
+      const idPattern = /^ATS0\d{3}$/;
+
+      // Check if Employee ID matches the correct format
+      if (!employeeId.match(idPattern)) {
+        employeeIdError.textContent = "Invalid Employee ID. Format must be ATS0XXX (digits only).";
+        alert("Invalid Employee ID. Format must be ATS0XXX (digits only).");
+        return false;
+      } 
+      // Check if Employee ID ends with '000'
+      else if (employeeId.slice(-3) === '000') {
+        employeeIdError.textContent = "Employee ID cannot end in '000'.";
+        alert("Employee ID cannot end in '000'.");
+        return false;
+      }
+      // Check if Employee ID exceeds 7 characters
+      else if (employeeId.length > 7) {
+        employeeIdError.textContent = "Employee ID cannot exceed 7 digits.";
+        alert("Employee ID cannot exceed 7 digits.");
+        return false;
+      }
+
+      employeeIdError.textContent = "";
+      return shiftValid;
+    }
+
+    punchInBtn.addEventListener("click", () => {
+      if (!isFormValid()) {
+        return;
+      }
+
+      const { id, shift } = getFormInfo();
+      currentShift = shift;
+      currentEmployeeId = id;
+      punchInTime = getCurrentTime();
+      punchInDate = getCurrentDate();
+
+      punchStatus.textContent = "Punched In";
+      punchInBtn.disabled = true;
+      punchOutBtn.disabled = false;
+ 
+      // Create a new row for Punch In
+      currentRow = document.createElement("tr");
+      currentRow.className = "log-in";
+      currentRow.innerHTML = ` 
+        <td>${id}</td>
+        <td>${shift}</td>
+        <td>${punchInTime}</td>
+        <td>--</td>
+        <td>${punchInDate}</td>
+        <td>${punchInTime}</td>
+      `;
+      attendanceTable.appendChild(currentRow);
+    });
+
+    punchOutBtn.addEventListener("click", () => {
+      const punchOutTime = getCurrentTime();
+      const punchOutDate = getCurrentDate();
+
+      punchStatus.textContent = "Punched Out";
+      punchInBtn.disabled = false;
+      punchOutBtn.disabled = true;
+
+      if (currentRow) {
+        currentRow.className = "log-out";
+        currentRow.children[3].textContent = punchOutTime; // Update Punch Out
+        currentRow.children[4].textContent = punchOutDate; // Update Date
+        currentRow.children[5].textContent = punchOutTime; // Update Time
+      }
+    });
+
+  </script>
+</body>
+</html>
+
+

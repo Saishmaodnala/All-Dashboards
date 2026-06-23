@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Bonus/Increment Checker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 0;
+      margin: 0;
+      /* background: #eef7ff; */
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 1000px;
+      margin: 50px auto;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-title {
+      background: linear-gradient(90deg, #7f00ff, #e100ff);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      animation: slideFade 1s ease-out;
+    }
+
+    .header-title i {
+      font-size: 28px;
+    }
+
+    @keyframes slideFade {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    label {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    label i {
+      color: #7f00ff;
+      margin-right: 8px;
+    }
+
+    /* Wrap inputs in a relative container for icon positioning */
+    .input-wrapper {
+      position: relative;
+      margin-top: 5px;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 10px 10px 10px 35px;
+      box-sizing: border-box;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      /* light border color */
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #7f00ff;
+      /* optional: highlight border on focus */
+      box-shadow: 0 0 5px #7f00ff33;
+    }
+
+
+    button {
+      margin-top: 25px;
+      width: 30%;
+      padding: 12px;
+      background: linear-gradient(90deg, #7f00ff, #e100ff);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: separate;
+      /* changed from collapse to separate for border-radius to work */
+      border-spacing: 0;
+      background: white;
+      border-radius: 10px;
+      /* added border-radius */
+      overflow: hidden;
+      /* clips content to the rounded corners */
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      /* optional, for subtle shadow */
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="formContainer">
+    <div class="header-title">
+      <i class="fas fa-gift"></i>
+      Employee Bonus / Increment Checker
+    </div>
+
+    <label for="empId"><i class="fas fa-id-badge"></i> Employee ID</label>
+    <div class="input-wrapper">
+      <input type="text" id="empId" placeholder="Enter Employee ID" />
+    </div>
+
+    <label for="empName"><i class="fas fa-user"></i> Employee Name</label>
+    <div class="input-wrapper">
+      <input type="text" id="empName" placeholder="Enter Employee Name" />
+    </div>
+
+    <button onclick="checkStatus()">
+      <i class="fas fa-search"></i> Check Status
+    </button>
+  </div>
+
+  <div class="container" id="resultContainer" style="display: none;">
+    <div class="header-title">
+      <i class="fas fa-gift"></i>
+      Employee Bonus / Increment Checker
+    </div>
+
+    <table id="resultTable">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Department</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    function checkStatus() {
+      const empId = document.getElementById("empId").value.trim();
+      const empName = document.getElementById("empName").value.trim().toLowerCase();
+
+      if (!empId || !empName) {
+        alert("Please enter both Employee ID and Name.");
+        return;
+      }
+
+      const proposals = JSON.parse(localStorage.getItem("proposals") || "[]");
+
+      const matched = proposals.filter(
+        (p) => p.empId === empId && p.empName.toLowerCase() === empName && p.status === "Approved"
+      );
+
+      if (matched.length > 0) {
+        localStorage.setItem("bonusCheckResults", JSON.stringify(matched));
+        window.open(window.location.pathname + "?result=true", "_blank");
+      } else {
+        alert("No approved bonus/increment found for this employee.");
+      }
+    }
+
+    function showResultsPage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("result") === "true") {
+        document.getElementById("formContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+
+        const results = JSON.parse(localStorage.getItem("bonusCheckResults") || "[]");
+        const tbody = document.querySelector("#resultTable tbody");
+
+        if (results.length === 0) {
+          tbody.innerHTML = "<tr><td colspan='6'>No approved bonus/increment found.</td></tr>";
+        } else {
+          tbody.innerHTML = "";
+          results.forEach((r) => {
+            const row = `
+            <tr>
+              <td>${r.empId}</td>
+              <td>${r.empName}</td>
+              <td>${r.department}</td>
+              <td>${r.type || "-"}</td>
+              <td>${r.amount || "-"}</td>
+              <td>${r.date}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+          });
+        }
+      }
+    }
+
+    // Call on page load
+    showResultsPage();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Employee Claim</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./claim.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Main Header -->
+    <div class="main-header"><i class="fas fa-file-invoice-dollar"></i> Employee Claim</div>
+
+    <div class="tabs-container">
+      <div class="tabs">
+        <div class="tab active" data-tab="medical"><i class="fas fa-briefcase-medical"></i> Medical</div>
+        <div class="tab" data-tab="travel"><i class="fas fa-plane"></i> Travel</div>
+        <div class="tab" data-tab="internet"><i class="fas fa-wifi"></i> Internet</div>
+        <div class="tab" data-tab="food"><i class="fas fa-utensils"></i> Food</div>
+        <div class="tab" data-tab="other"><i class="fas fa-ellipsis-h"></i> Other</div>
+
+      </div>
+    </div>
+
+    <!-- Medical -->
+    <div id="medical" class="tab-content active">
+      <div class="section-header header-medical"><i class="fas fa-briefcase-medical"></i> Medical Claim</div>
+
+      <div class="form-group">
+        <label><i class="fas fa-id-badge"></i> Employee Id </label>
+        <input type="text" class="employee-id" name="employeeId" id="employeeId_medical"
+          placeholder="Enter Employee ID">
+        <span class="employeeId-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Employee Name</label>
+        <input type="text" name="employeeName" class="employee-name" id="employeeName_medical"
+          placeholder="Enter Employee Name">
+        <span class="employeeName-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-calendar-day"></i> Date of Treatment</label>
+        <input type="date" name="dateoftreatment" id="treatmentDate">
+        <div id="treatmentDateError"class="error-message" style="color:red"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="hospitalName_medical"><i class="fas fa-hospital"></i> Hospital Name</label>
+        <input type="text" id="hospitalName" name="hospitalName" placeholder="Enter Hospital Name" />
+        <div id="hospitalNameError" class="error-message" style="color:red;"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-rupee-sign"></i> Claim Amount </label>
+        <input type="number" name="claimAmount" id="claimAmount_medical">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-file-upload"></i> Upload Bill</label>
+        <input type="file" name="receipt" accept="image/*" id="receiptInput" />
+        <img id="receiptPreview" src="" alt="Preview" style="max-width: 150px; display: none; margin-top: 10px;" />
+
+      </div>
+
+      <div class="form-group" style="display: none;">
+        <label><i class="fas fa-info-circle"></i> Status</label>
+        <input type="text" name="status" id="status" value="pending">
+      </div>
+
+    </div>
+
+    <!-- Travel -->
+    <div id="travel" class="tab-content">
+      <div class="section-header header-travel"><i class="fas fa-plane"></i> Travel Claim</div>
+
+      <div class="form-group">
+        <label><i class="fas fa-id-badge"></i> Employee Id </label>
+        <input type="text" class="employee-id" name="employeeId" id="employeeId_travel" placeholder="Enter Employee ID">
+        <span class="employeeId-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Employee Name</label>
+        <input type="text" name="employeeName" class="employee-name" id="employeeName_travel"
+          placeholder="Enter Employee Name">
+        <span class="employeeName-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-calendar-day"></i> Travel Date</label>
+        <input type="date" name="travelDate" id="travelDate">
+        <div id="travelDateError" class="error-message" style="color:red;"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+        <input type="text" name="destination" id="destination" placeholder="Enter Destination">
+        <div id="destinationError" class="error-message" style="color:red;"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-clipboard-list"></i> Purpose Of Travel</label>
+        <input type="text" name="purposeOfTravel" id="purpose" placeholder="Enter Purpose Of Travel">
+        <div id="purposeError" class="error-message" style="color:red;"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-rupee-sign"></i> Claim Amount</label>
+        <input type="number" name="claimAmount" id="claimAmount">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-ticket-alt"></i> Upload Ticket</label>
+        <input type="file" name="uploadTicket_travel" id="uploadTicket_travel">
+      </div>
+
+      <div class="form-group" style="display: none;">
+        <label><i class="fas fa-info-circle"></i> Status</label>
+        <input type="text" name="status" id="status" value="pending">
+      </div>
+    </div>
+
+    <!-- Internet -->
+    <div id="internet" class="tab-content">
+      <div class="section-header header-internet"><i class="fas fa-wifi"></i> Internet Claim</div>
+
+      <div class="form-group">
+        <label><i class="fas fa-id-badge"></i> Employee Id </label>
+        <input type="text" class="employee-id" name="employeeId" id="employeeId_internet"
+          placeholder="Enter Employee ID">
+        <span class="employeeId-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Employee Name</label>
+        <input type="text" name="employeeName" class="employee-name" id="employeeName_internet"
+          placeholder="Enter Employee Name">
+        <span class="employeeName-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-calendar-alt"></i> Bill Month</label>
+        <input type="month" name="billMonth" id="billMonth">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-network-wired"></i> Provider</label>
+        <input type="text" name="provider" id="provider" placeholder="Enter Provider Name">
+        <div id="providerError" class="error-message" style="color:red;"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-rupee-sign"></i> Claim Amount</label>
+        <input type="number" name="claimAmount" id="claimAmount">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-file-upload"></i> Upload Receipt</label>
+        <input type="file" name="receipt" accept="image/*" id="receiptInput" />
+        <img id="receiptPreview" src="" alt="Preview" style="max-width: 150px; display: none; margin-top: 10px;" />
+
+      </div>
+      <div class="form-group" style="display: none;">
+        <label><i class="fas fa-info-circle"></i> Status</label>
+        <input type="text" name="status" id="status" value="pending">
+      </div>
+    </div>
+
+    <!-- Food -->
+    <div id="food" class="tab-content">
+      <div class="section-header header-food"><i class="fas fa-utensils"></i> Food Claim</div>
+
+      <div class="form-group">
+        <label><i class="fas fa-id-badge"></i> Employee Id </label>
+        <input type="text" class="employee-id" name="employeeId" id="employeeId_food" placeholder="Enter Employee ID">
+        <span class="employeeId-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Employee Name</label>
+        <input type="text" name="employeeName" class="employee-name" id="employeeName_food"
+          placeholder="Enter Employee Name">
+        <span class="employeeName-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-calendar-day"></i> Date</label>
+        <input type="date" name="date" id="date">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-hamburger"></i> Meal Type</label>
+        <select name="mealType_food" id="mealType_food">
+          <option>--select--</option>
+          <option>Breakfast</option>
+          <option>Lunch</option>
+          <option>Dinner</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-rupee-sign"></i> Claim Amount</label>
+        <input type="number" name="claimAmount" id="claimAmount">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-file-upload"></i> Upload Bill</label>
+        <input type="file" name="receipt" accept="image/*" id="receiptInput" />
+        <img id="receiptPreview" src="" alt="Preview" style="max-width: 150px; display: none; margin-top: 10px;" />
+
+      </div>
+      <div class="form-group" style="display: none;">
+        <label><i class="fas fa-info-circle"></i> Status</label>
+        <input type="text" name="status" id="status" value="pending">
+      </div>
+    </div>
+
+    <!-- Other -->
+    <div id="other" class="tab-content">
+      <div class="section-header header-other"><i class="fas fa-ellipsis-h"></i> Other Claim</div>
+
+      <div class="form-group">
+        <label><i class="fas fa-id-badge"></i> Employee Id </label>
+        <input type="text" class="employee-id" name="employeeId" id="employeeId_other" placeholder="Enter Employee ID">
+        <span class="employeeId-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Employee Name</label>
+        <input type="text" name="employeeName" class="employee-name" id="employeeName_other"
+          placeholder="Enter Employee Name">
+        <span class="employeeName-error" style="color:red;"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-list"></i> Type</label>
+        <input type="text" name="type" id="type" placeholder="Enter Type">
+        <div id="typeError" class="error-message" style="color:red"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-align-left"></i> Description</label>
+        <input type="text" name="description" id="description" placeholder="Enter description">
+        <div id="descriptionError" class="error-message" style="color:red"></div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-rupee-sign"></i> Claim Amount</label>
+        <input type="number" name="claimAmount" id="claimAmount">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-file-upload"></i> Upload Receipt</label>
+        <input type="file" name="receipt" accept="image/*" id="receiptInput" />
+        <img id="receiptPreview" src="" alt="Preview" style="max-width: 150px; display: none; margin-top: 10px;" />
+
+      </div>
+      <div class="form-group" style="display: none;">
+        <label><i class="fas fa-info-circle"></i> Status</label>
+        <input type="text" name="status" id="status" value="pending">
+      </div>
+    </div>
+
+
+    <!-- Navigation & Save -->
+    <!-- <span class="arrow-nav arrow-left"><i class="fas fa-arrow-left"></i></span>
+    <span class="arrow-nav arrow-right"><i class="fas fa-arrow-right"></i></span> -->
+    <button id="save-btn"><i class="fas fa-save"></i> Save</button>
+  </div>
+
+
+  <script src="./claim.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payslip Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* background-color: #f4f4f4; */
+        }
+
+        header {
+            padding: 20px;
+            background-color: #f3ebeb;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* Logo left, text right */
+            width: 100%;
+        }
+
+        .company-logo {
+            width: 120px;
+            height: 60px;
+            margin-right: 0;
+            /* Remove extra margin */
+        }
+
+        .company-text {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            /* Move name and address to the right */
+            margin-right: 50px;
+        }
+
+        .company-name {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .company-name .red {
+            color: blue;
+        }
+
+        .company-name .blue {
+            color: red;
+        }
+
+        .company-name .black {
+            color: black;
+        }
+
+        .company-address {
+            margin-top: 5px;
+            font-size: 16px;
+            color: #333;
+            text-align: right;
+        }
+
+        .payslip-heading {
+            background-color: rgb(47, 166, 241);
+            padding: 20px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            color:white;
+        }
+
+        .payslip-heading i {
+            color: #fff;
+            font-size: 1.2em;
+            vertical-align: middle;
+        }
+
+        .form-container {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 500px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            /* Add gap between label and input */
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 96%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .button-row {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .clear-button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            float: right;
+            margin-bottom: 10px;
+            width: auto;
+        }
+
+        .clear-button:hover {
+            background-color: darkred;
+        }
+
+        .view-button {
+            background-color: #007b5e;
+            color: white;
+            border: none;
+            padding: 5px;
+            width: auto;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .view-button:hover {
+            background-color: #005f47;
+        }
+
+        #payslipDetailsContainer {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            display: none;
+        }
+
+        header {
+            padding: 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* Logo left, text right */
+            width: 100%;
+        }
+
+        .company-logo {
+            width: 120px;
+            height: 60px;
+            margin-right: 0;
+            /* Remove extra margin */
+        }
+
+        .company-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .company-details .company-text {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top:20px;
+            margin-left: auto;
+            margin-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .company-details .company-name {
+            font-size: 25px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .company-details .company-address {
+            margin-top: 5px;
+            font-size: 16px;
+            color: #333;
+            text-align: right;
+        }
+
+        .employee-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .employee-info-table th {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+            background-color: #f2f2f2;
+            /* Keep the background for labels */
+            font-weight: normal;
+        }
+
+        .employee-info-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+
+        }
+
+        /* Style for the main heading "Employee Information" */
+        .employee-info-table tr:nth-child(2) th {
+            font-weight: bold;
+            background-color: #f0f8ff;
+            text-align: left;
+            /* Keep it left-aligned */
+        }
+
+        /* Style for the "Payslip for..." title */
+        .employee-info-table tr:first-child th {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background-color: #e0f7fa;
+        }
+
+        .earnings-deductions-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .earnings-table,
+        .deductions-table,
+        .payslip-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .payslip-table th,
+        .payslip-table td,
+        .earnings-table th,
+        .earnings-table td,
+        .deductions-table th,
+        .deductions-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .payslip-table td:nth-child(2),
+        .earnings-table td:nth-child(2),
+        .deductions-table td:nth-child(2),
+        .total-row td:nth-child(2) {
+            text-align: right;
+        }
+
+        .payslip-table th,
+        .earnings-table th,
+        .deductions-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .payslip-title-row th {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background-color: #e0f7fa;
+        }
+
+        .payslip-heading-row th {
+            background-color: #f9fbe7;
+            font-weight: bold;
+        }
+
+        .total-row td {
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .note-row td {
+            font-size: 0.8em;
+            color: #777;
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        #noPayslipFound {
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: #777;
+            display: none;
+        }
+
+        .payslip-table th,
+        .payslip-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .payslip-table .total-row td {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .company-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .company-details .company-text {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top:20px;
+            margin-left: auto;
+            margin-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .company-details .company-name {
+            font-size: 25px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .company-details .company-address {
+            margin-top: 5px;
+            font-size: 16px;
+            color: #333;
+            text-align: right;
+        }
+    </style>
+    <!-- Add Font Awesome for the icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="company-info">
+            <img src="https://www.astrolitetech.com/assets/uploads/logo.png" alt="Company Logo" class="company-logo">
+            <div class="company-text">
+                <div class="company-name">
+                    <span class="red">Astrolite</span>
+                    <span class="blue">Tech</span>
+                    <span class="black">Solutions Pvt Ltd</span>
+                </div>
+                <div class="company-address">5th floor,Vasista Bhavan,DLF Cyber City,Gachibowli,Hyderabad</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Add icon to the payslip heading -->
+    <div class="payslip-heading">
+        <i class="fas fa-file-invoice-dollar" style="margin-right: 10px;"></i>
+        EMPLOYEE PAYSLIP VIEWER
+    </div>
+
+    <div class="form-container">
+        <div class="form-group">
+            <label for="employeeId">
+                <i class="fas fa-id-badge" style="color:#007b5e; margin-right:6px;"></i>
+                Employee ID
+            </label>
+            <input type="text" id="employeeId" placeholder="Enter Employee ID">
+        </div>
+
+        <div class="form-group">
+            <label for="month">
+                <i class="fas fa-calendar-alt" style="color:#2980b9; margin-right:6px;"></i>
+                Month
+            </label>
+            <select id="month">
+                <option value="">-- Select Month --</option>
+                <option value="january">January</option>
+                <option value="february">February</option>
+                <option value="march">March</option>
+                <option value="april">April</option>
+                <option value="may">May</option>
+                <option value="june">June</option>
+                <option value="july">July</option>
+                <option value="august">August</option>
+                <option value="september">September</option>
+                <option value="october">October</option>
+                <option value="november">November</option>
+                <option value="december">December</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="year">
+                <i class="fas fa-calendar" style="color:#e67e22; margin-right:6px;"></i>
+                Year
+            </label>
+            <input type="text" id="year" placeholder="Enter Year">
+        </div>
+
+        <button class="clear-button" onclick="confirmClear()">Clear All Details</button>
+        <button class="view-button">View Payslip</button>
+    </div>
+
+    <div id="payslipDetailsContainer">
+        <div class="payslip-header">
+            <div class="company-details">
+                <img src="https://www.astrolitetech.com/assets/uploads/logo.png" alt="Company Logo" style="margin-bottom: 10px;">
+                <div class="company-text">
+                    <div class="company-name">
+                        <span class="red">Astrolite</span>
+                        <span class="blue">Tech</span>
+                        <span class="black">Solutions Pvt Ltd </span>
+                    </div>
+                    <div class="company-address">5th floor,Vasista Bhavan,DLF Cyber City,Gachibowli,Hyderabad</div>
+                </div>
+            </div>
+        </div>
+
+        <table class="employee-info-table">
+            <thead>
+                <tr class="payslip-title-row">
+                    <th colspan="4">Payslip for <span id="payslipMonth"></span> <span id="payslipYear"></span></th>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th colspan="4"
+                        style="text-align:left; font-size: 1.1em; font-weight: bold; background-color: #f0f8ff;">
+                        Employee Information</th>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th>Employee Name</th>
+                    <td id="employeeName"></td>
+                    <th>Employee Type</th>
+                    <td id="employeeType"></td>
+                </tr>
+                <tr class="payslip-heading-row">
+
+                    <th>Designation</th>
+                    <td id="designation"></td>
+                    <th>Employee ID</th>
+                    <td id="employeeId-to-display"></td>
+                </tr>
+
+                <tr class="payslip-heading-row">
+                    <th>Month</th>
+                    <td id="salary-month"></td>
+                    <th>Year</th>
+                    <td id="salary-year"></td>
+                </tr>
+
+                <tr class="payslip-heading-row">
+                    <th>Date of Joining</th>
+                    <td id="dateOfJoining"></td>
+                    <th>Days in Month</th>
+                    <td id="daysInMonth"></td>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th>Current Location</th>
+                    <td id="currentLocation"></td>
+                    <th>Working Days</th>
+                    <td id="workingDays"></td>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th>Bank Name</th>
+                    <td id="bankName"></td>
+                    <th>Bank Account No</th>
+                    <td id="bankAccountNumber"></td>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th>PAN No</th>
+                    <td id="panNumber"></td>
+                    <th>UAN No</th>
+                    <td id="uanNumber"></td>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th>Provident Fund</th>
+                    <td id="providentFund"></td>
+                    <th>ESIC Number</th>
+                    <td id="esicNumber"></td>
+                </tr>
+                <tr class="payslip-heading-row">
+                    <th>Arrear Days</th>
+                    <td id="arrearDays"></td>
+                    <th>LOP</th>
+                    <td id="lop"></td>
+                </tr>
+            </thead>
+        </table>
+
+        <div class="earnings-deductions-container">
+            <table class="earnings-table">
+                <thead>
+                    <tr class="payslip-heading-row">
+                        <th colspan="2">Earnings</th>
+                    </tr>
+                    <tr class="payslip-heading-row">
+                        <th>Component</th>
+                        <th>Amount (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Basic</th>
+                        <td id="basic"></td>
+                    </tr>
+                    <tr>
+                        <th>House Rent Allowance</th>
+                        <td id="hra"></td>
+                    </tr>
+                    <tr>
+                        <th>Education Allowance</th>
+                        <td id="educationAllowance"></td>
+                    </tr>
+                    <tr>
+                        <th>Bonus </th>
+                        <td id="bonus"></td>
+                    </tr>
+                    <tr>
+                        <th>Other Allowance</th>
+                        <td id="otherAllowance"></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td>Gross Pay (A)</td>
+                        <td id="grossPay"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="deductions-table">
+                <thead>
+                    <tr class="payslip-heading-row">
+                        <th colspan="2">Deductions</th>
+                    </tr>
+                    <tr class="payslip-heading-row">
+                        <th>Component</th>
+                        <th>Amount (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Professional Tax</th>
+                        <td id="professionalTax"></td>
+                    </tr>
+                    <tr>
+                        <th>Labour Welfare Fund</th>
+                        <td id="labourWelfareFund"></td>
+                    </tr>
+                    <tr>
+                        <th>Employee Provident Fund</th>
+                        <td id="employeeProvidentFund"></td>
+                    </tr>
+                    <tr>
+                        <th>Public Provident Fund</th>
+                        <td id="publicProvidentFund"></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td>Total Deductions (B)</td>
+                        <td id="totalDeductions"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <table class="payslip-table">
+            <tbody>
+                <tr class="total-row" style="text-align: center; margin-right: 30%;">
+                    <td style="font-size: 1.2em; font-weight: bold;">Net Pay (A - B) <span id="netPay"></span></td>
+                    <!-- <td ></td> -->
+                </tr>
+
+                <tr class="note-row" style="text-align:center;">
+                    <td colspan="2">Note: This is a Computer-Generated Slip and does not require signature.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align: center; margin-top: 10px; font-size: 1.3em; font-weight:bold;padding:15px;">
+            <button>Download PDF</button>
+        </div>
+    </div>
+
+    <div id="noPayslipFound">No payslip details found for the given criteria.</div>
+
+    <script>
+        function clearForm() {
+
+            console.log("Form cleared!");
+        }
+
+        function confirmClear() {
+            if (confirm("Do you want to clear all the details?")) {
+                clearForm();
+            } else {
+
+                console.log("Clear action cancelled.");
+            }
+        }
+        const storedData = JSON.parse(localStorage.getItem("payslipData")) || [];
+
+        function clearForm() {
+            document.getElementById("employeeId").value = "";
+            document.getElementById("month").value = "";
+            document.getElementById("year").value = "";
+            document.getElementById("payslipDetailsContainer").style.display = "none";
+            document.getElementById("noPayslipFound").style.display = "none";
+        }
+
+        let viewButton = document.querySelector(".view-button");
+        const payslipDetailsContainer = document.getElementById("payslipDetailsContainer");
+        const noPayslipFoundMessage = document.getElementById("noPayslipFound");
+
+        viewButton.addEventListener("click", () => {
+            const idInput = document.getElementById("employeeId").value.trim().toLowerCase();
+            const monthInput = document.getElementById("month").value.trim().toLowerCase();
+            const yearInput = document.getElementById("year").value.trim();
+
+            console.log("Searching for:");
+            console.log("Employee ID:", idInput);
+            console.log("Month:", monthInput);
+            console.log("Year:", yearInput);
+            console.log("Data in localStorage:", storedData);
+
+            const matchedPayslips = storedData.filter(emp => {
+                const employeeIdMatch = emp.employeeId && emp.employeeId.toLowerCase().includes(idInput);
+                const monthMatch = emp.month && emp.month.toLowerCase() === monthInput;
+                const yearMatch = emp.year && emp.year === yearInput;
+
+                console.log("Checking:", emp.employeeId, emp.month, emp.year, " - Matches:", employeeIdMatch, monthMatch, yearMatch);
+
+                return employeeIdMatch && monthMatch && yearMatch;
+            });
+
+            if (matchedPayslips.length > 0) {
+                payslipDetailsContainer.style.display = "block";
+                noPayslipFoundMessage.style.display = "none";
+
+                const payslip = matchedPayslips[0];
+
+                document.getElementById("payslipMonth").textContent = payslip.month;
+                document.getElementById("payslipYear").textContent = payslip.year;
+
+                document.getElementById("employeeName").textContent = payslip.employeeName;
+                document.getElementById("employeeType").textContent = payslip.employee_type;
+                document.getElementById("salary-month").textContent = payslip.month;
+                document.getElementById("designation").textContent = payslip.designation;
+                document.getElementById("dateOfJoining").textContent = payslip.joiningDate;
+                document.getElementById("daysInMonth").textContent = payslip.dayInput;
+                document.getElementById("currentLocation").textContent = payslip.currentLocation;
+                document.getElementById("workingDays").textContent = payslip.workdayInput;
+                document.getElementById("bankName").textContent = payslip.bankName;
+                document.getElementById("bankAccountNumber").textContent = payslip.accountNumber;
+                document.getElementById("lop").textContent = payslip.lopInput;
+                document.getElementById("providentFund").textContent = payslip.pf_no;
+                document.getElementById("panNumber").textContent = payslip.panNumber;
+                document.getElementById("uanNumber").textContent = payslip.uan_no;
+                document.getElementById("esicNumber").textContent = payslip.esi_no;
+                document.getElementById("arrearDays").textContent = payslip.arrearDaysInput;
+                document.getElementById("employeeId-to-display").textContent = payslip.employeeId;
+                document.getElementById("salary-year").textContent = payslip.year;
+
+
+
+                document.getElementById("basic").textContent = payslip.basicPay;
+                document.getElementById("hra").textContent = payslip.hra;
+                document.getElementById("educationAllowance").textContent = payslip.educationAllowance;
+                document.getElementById("bonus").textContent = payslip.bonus;
+                document.getElementById("otherAllowance").textContent = payslip.otherAllowance;
+
+                // Calculate Gross Pay
+                const basic = parseFloat(payslip.basicPay) || 0;
+                const hra = parseFloat(payslip.hra) || 0;
+                const educationAllowance = parseFloat(payslip.educationAllowance) || 0;
+                const bonus = parseFloat(payslip.bonus) || 0;
+                const otherAllowance = parseFloat(payslip.otherAllowance) || 0;
+                const grossPay = basic + hra + educationAllowance + bonus + otherAllowance;
+                document.getElementById("grossPay").textContent = grossPay.toFixed(2);
+
+                document.getElementById("professionalTax").textContent = payslip.professionalTax;
+                document.getElementById("labourWelfareFund").textContent = payslip.lwf;
+                document.getElementById("employeeProvidentFund").textContent = payslip.epf;
+                document.getElementById("publicProvidentFund").textContent = payslip.ppf;
+
+                // Calculate Total Deductions
+                const professionalTax = parseFloat(payslip.professionalTax) || 0;
+                const lwf = parseFloat(payslip.lwf) || 0;
+                const epf = parseFloat(payslip.epf) || 0;
+                const ppf = parseFloat(payslip.ppf) || 0;
+                const totalDeductions = professionalTax + lwf + epf + ppf;
+                document.getElementById("totalDeductions").textContent = totalDeductions.toFixed(2);
+
+                // Calculate Net Pay
+                const netPay = grossPay - totalDeductions;
+                document.getElementById("netPay").textContent = netPay.toFixed(2);
+
+                document.getElementById("totalPayInWords").textContent = payslip["total Pay in words"];
+
+            } else {
+                payslipDetailsContainer.style.display = "none";
+                noPayslipFoundMessage.style.display = "block";
+            }
+        });
+
+        document.querySelector("#payslipDetailsContainer button").addEventListener("click", function () {
+    const payslip = document.getElementById("payslipDetailsContainer");
+    if (!payslip || payslip.style.display === "none") {
+        alert("No payslip to download!");
+        return;
+    }
+
+    // Use html2canvas to capture the payslip as an image
+    html2canvas(payslip, { backgroundColor: "#f3ebeb" }).then(function(canvas) {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new window.jspdf.jsPDF({
+            orientation: 'portrait',
+            unit: 'pt',
+            format: 'a4'
+        });
+
+        // Calculate width/height for A4
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = pageWidth - 40; // 20pt margin each side
+        const imgHeight = canvas.height * imgWidth / canvas.width;
+
+        pdf.addImage(imgData, 'PNG', 20, 20, imgWidth, imgHeight);
+        pdf.save('payslip.pdf');
+    });
+});
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+
+</html>

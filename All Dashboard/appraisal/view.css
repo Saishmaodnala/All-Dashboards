@@ -1,0 +1,273 @@
+ * {
+
+     margin: 0;
+     padding: 0;
+
+ }
+
+ body {
+
+     background-color: #f4f4f4;
+ }
+
+ .main-container {
+
+     font-family: sans-serif;
+     margin: 0;
+     background-color: #f4f4f4;
+     display: flex;
+     justify-content: center;
+     align-items: flex-start;
+     margin-bottom: 30px;
+ }
+
+ .container {
+     width: 80%;
+     max-width: 800px;
+     margin-top: 20px;
+     background-color: #fff;
+     border-radius: 8px;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+     overflow: hidden;
+
+ }
+
+ .header {
+     background: linear-gradient(to right, #6a11cb, #2575fc);
+     color: white;
+     padding: 20px;
+     text-align: center;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     border-radius: 5px 5px 0 0;
+     position: relative;
+
+ }
+
+ .header-text {
+     font-size: 1.5em;
+     font-weight: bold;
+     position: relative;
+
+ }
+
+ .header-text::before,
+ .header-text::after {
+     position: absolute;
+     left: 0;
+     top: 0;
+     width: 100%;
+     overflow: hidden;
+     color: white;
+     background: transparent;
+
+ }
+
+ .header-text::before {
+     left: 2px;
+     text-shadow: -2px 0 red;
+
+ }
+
+ .header-text::after {
+     left: -2px;
+     text-shadow: -2px 0 blue;
+
+ }
+
+ .form-container {
+     padding: 20px;
+
+ }
+
+ .sub-container {
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+     background-color: #f9f9f9;
+     padding: 20px;
+     border-radius: 8px;
+     border: 1px solid #ddd;
+
+ }
+
+ .form-group {
+     display: flex;
+     flex-direction: column;
+
+ }
+
+ label {
+     font-weight: bold;
+     margin-bottom: 5px;
+
+ }
+
+ input[type="text"],
+ select {
+     padding: 10px;
+     border: 1px solid #ccc;
+     border-radius: 4px;
+     font-size: 1em;
+
+ }
+
+ button {
+
+     width: 200px;
+     align-self: center;
+     background: linear-gradient(to right, #6a11cb, #2575fc);
+     color: white;
+     padding: 10px 15px;
+     border: none;
+     border-radius: 25px;
+     font-size: 1em;
+     cursor: pointer;
+     transition: background 0.3s ease;
+
+ }
+
+ button:hover {
+     background: linear-gradient(to right, #5a0ecc, #1f66e0);
+
+ }
+
+ thead {
+     background-color: lightseagreen;
+     color: white;
+
+ }
+
+ th,
+ td {
+     padding: 12px 15px;
+     border: 1px solid #ddd;
+
+ }
+
+ tr:nth-child(even) {
+     background-color: #f9f9f9;
+
+ }
+
+ tbody tr:hover {
+     background-color: #f1f1f1;
+
+ }
+
+ .view-details-btn {
+     display: inline-block;
+     background-color: #007BFF;
+     color: white;
+     padding: 6px 12px;
+     font-size: 14px;
+     border-radius: 4px;
+     cursor: pointer;
+     text-align: center;
+     transition: background-color 0.3s ease;
+
+ }
+
+ .view-details-btn:hover {
+     background-color: #0056b3;
+
+ }
+
+ .view-details-btn:active {
+     background-color: #004494;
+
+ }
+
+ #view-appraisal-details {
+     display: none;
+
+ }
+
+ #popup-overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.5);
+     display: none;
+     justify-content: center;
+     align-items: center;
+     z-index: 999;
+
+ }
+
+ #view-appraisal-details {
+     text-transform: capitalize;
+     background-color: #fff;
+     padding: 20px 30px;
+     border-radius: 10px;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+     max-width: 600px;
+     width: 90%;
+     display: none;
+     z-index: 1;
+     position: relative;
+     border:2px solid blueviolet;
+ }
+
+ #view-appraisal-details h2 {
+     margin-bottom: 10px;
+     color: brown;
+     text-decoration: underline;
+
+ }
+
+ #view-appraisal-details p {
+     margin-bottom: 10px;
+
+ }
+
+ #view-appraisal-details .star {
+     color: gold;
+
+ }
+
+ /* Style for the close button */
+ .close-btn {
+     position: absolute;
+     top: 10px;
+     right: 18px;
+     font-size: 30px;
+     color: #333;
+     cursor: pointer;
+     z-index: 1001;
+     /* Ensure the close button is above other content */
+
+ }
+
+ #table-data {
+     width: 100%;
+     display: none;
+
+ }
+
+ table {
+     text-align: center;
+     width: 80%;
+     margin: auto;
+     border-collapse: collapse;
+     font-family: Arial, sans-serif;
+     margin-top: 20px;
+     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+     /* display: none; */
+
+ }
+
+ .close-btn:hover {
+     color: red;
+     /* Change color on hover */
+ }
+
+ #msg {
+     color: red;
+     text-align: center;
+     display: none;
+
+ }

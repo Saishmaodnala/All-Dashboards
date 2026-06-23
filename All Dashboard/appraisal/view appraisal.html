@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appraisal Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .main-container {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+             background: linear-gradient(to right, #6a1b9a, #ce93d8);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+        }
+
+        .header-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .header-text::before,
+        .header-text::after {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            overflow: hidden;
+            color: white;
+            background: transparent;
+        }
+
+        .header-text::before {
+            left: 2px;
+            text-shadow: -2px 0 red;
+        }
+
+        .header-text::after {
+            left: -2px;
+            text-shadow: -2px 0 blue;
+        }
+
+        .form-container {
+            padding: 20px;
+        }
+
+        .sub-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        button {
+            width: 200px;
+            align-self: center;
+            background: linear-gradient(to right, #6a1b9a, #ce93d8);
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+           background: linear-gradient(to right, #6a1b9a, #ce93d8);
+        }
+
+        thead {
+            background-color: lightseagreen;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            background-color: #007BFF;
+            color: white;
+            padding: 6px 12px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-details-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .view-details-btn:active {
+            background-color: #004494;
+        }
+
+        #view-appraisal-details {
+            display: none;
+        }
+
+        #popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        #view-appraisal-details {
+            text-transform: capitalize;
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            display: none;
+            z-index: 1;
+            position: relative;
+            border: 2px solid blueviolet;
+        }
+
+        #view-appraisal-details h2 {
+            margin-bottom: 10px;
+            color: brown;
+            text-decoration: underline;
+        }
+
+        #view-appraisal-details p {
+            margin-bottom: 10px;
+        }
+
+        #view-appraisal-details .star {
+            color: gold;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 30px;
+            color: #333;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        #table-data {
+            width: 100%;
+            display: none;
+        }
+
+        table {
+            text-align: center;
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .close-btn:hover {
+            color: red;
+        }
+
+        #msg {
+            color: red;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <div class="container">
+            <div class="header">
+                <span class="header-text" data-text="View Appraisal Form">
+                    <i class="fas fa-clipboard-list"></i> View Appraisal Form
+                </span>
+            </div>
+
+            <div class="form-container">
+                <div class="sub-container">
+
+                    <div class="form-group">
+                        <label for="employeeId"><i class="fas fa-id-badge"></i> Employee ID:</label>
+                        <input type="text" id="employeeId" name="employeeId" placeholder="Enter Employee ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="employeeName"><i class="fas fa-user"></i> Employee Name:</label>
+                        <input type="text" id="employeeName" name="employeeName" placeholder="Enter Employee Name">
+                    </div>
+
+                    <button type="button" id="view-appraisal">
+                        <i class="fas fa-eye"></i> View Appraisal Form
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p id="msg">No Records Found...!</p>
+    <div id="table-data">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee Id</th>
+                    <th>Employee Name</th>
+                    <th>Appraisal Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="appraisalsTableBody"></tbody>
+        </table>
+
+        <div id="popup-overlay">
+            <div id="view-appraisal-details">
+            </div>
+        </div>
+
+        <script>
+            let viewAppraisal = document.querySelector("#view-appraisal");
+            let employeeId = document.getElementById("employeeId");
+            let appraisalsTableBody = document.getElementById("appraisalsTableBody");
+            let viewDetails = document.getElementById("view-appraisal-details");
+            let storedData = JSON.parse(localStorage.getItem("Appraisals")) || [];
+            let tableDiv = document.querySelector("#table-data");
+            let selectedData = [];
+
+            // View Appraisal Button Click
+            viewAppraisal.addEventListener("click", () => {
+
+                appraisalsTableBody.innerHTML = "";
+                selectedData = [];
+                let count = 0;
+
+                for (let i = 0; i < storedData.length; i++) {
+                    if (storedData[i].employeeId === employeeId.value) {
+                        createEmployeeRow(storedData[i], count++);
+                        selectedData.push(storedData[i]);
+                    }
+                }
+                if (count != 0) {
+                    tableDiv.style.display = "block";
+                    document.querySelector("#msg").style.display = "none";
+                } else {
+                    tableDiv.style.display = "none";
+                    document.querySelector("#msg").style.display = "block";
+                }
+
+            });
+
+            // Create Table Row for Each Appraisal
+            function createEmployeeRow(appraisal, index) {
+                let new_row = document.createElement("tr");
+                new_row.innerHTML = `
+        <td>${appraisal.employeeId}</td>
+        <td>${appraisal.employeeName}</td>
+        <td>${appraisal.appraisalName}</td>
+        <td class="view-details">
+            <span data-index="${index}" class="view-details-btn">View Details</span>
+        </td>
+    `;
+                appraisalsTableBody.appendChild(new_row);
+            }
+
+            // Handle View Details Button Click
+            document.addEventListener("click", function (event) {
+                if (event.target.classList.contains("view-details-btn")) {
+                    const selectedIndex = event.target.dataset.index;
+                    const selectedAppraisal = selectedData[selectedIndex];
+                    displayAppraisals(selectedAppraisal);
+                }
+            });
+
+            // Display Selected Appraisal in Popup
+            function displayAppraisals(selectedAppraisal) {
+                const overlay = document.getElementById("popup-overlay");
+                const viewDetails = document.getElementById("view-appraisal-details");
+
+                // Build content
+                let html = `
+        <span class="close-btn" id="close-btn">&times;</span>
+        <h2>${selectedAppraisal.formId}</h2>
+    `;
+
+                for (let key in selectedAppraisal) {
+                    if (key !== "formId") {
+                        if (typeof selectedAppraisal[key] === "number") {
+                            let stars = "";
+                            for (let i = 0; i < selectedAppraisal[key]; i++) {
+                                stars += `<span class="star">&#9733;</span>`;
+                            }
+                            html += `<p><strong>${key}:</strong> ${stars}</p>`;
+                        } else {
+                            html += `<p><strong>${key}:</strong> ${selectedAppraisal[key]}</p>`;
+                        }
+                    }
+                }
+
+                viewDetails.innerHTML = html;
+                overlay.style.display = "flex";
+                viewDetails.style.display = "block";
+
+                // Add Close Button Handler
+                document.getElementById("close-btn").addEventListener("click", () => {
+                    overlay.style.display = "none";
+                    viewDetails.style.display = "none";
+                });
+            }
+        </script>
+</body>
+
+</html>

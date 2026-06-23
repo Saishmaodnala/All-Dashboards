@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HR Pay Slip Generator</title>
+    <!-- Add Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            max-width: 100%;
+            margin: auto;
+        }
+
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            background-color: #2c3e50;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+
+        h2.section-heading {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .form-fields {
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            column-gap: 4%;
+        }
+
+        .form-group {
+            width: 48%;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            width: 250px;
+            /* increased from 120px */
+            margin-right: 15px;
+            /* increased from 8px */
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group select {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #007BFF;
+            box-shadow: 0 0 4px rgba(0, 123, 255, 0.2);
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            margin-left: 0;
+        }
+
+        button {
+            display: block;
+            margin: 30px auto 0;
+            padding: 10px 20px;
+            background-color: green;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: rgba(168, 248, 168, 0.727);
+        }
+
+        #sucess-msg {
+            text-align: center;
+            line-height: 30px;
+            font-size: 30px;
+            color: green;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1><i class="fas fa-file-invoice-dollar"></i> HR Pay Slip Generator</h1>
+
+    <form id="payslipForm">
+        <h2 class="section-heading"><i class="fas fa-user"></i> Employee Information</h2>
+
+        <div class="form-fields">
+            <div class="form-group">
+                <label for="employeeName"><i class="fas fa-user"></i> Employee Name:</label>
+                <input type="text" name="employeeName" id="employeeName" required />
+                <span id="employeeNameError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="employeeId"><i class="fas fa-id-badge"></i> Employee ID:</label>
+                <input type="text" name="employeeId" id="employeeId" required />
+                <span id="employeeIdError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="employee_type"><i class="fas fa-users"></i> Employee Type:</label>
+                <select name="employee_type" id="employee_type" required>
+                    <option value="">-- Select Employee Type --</option>
+                    <option value="Permanent">Permanent</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Intern">Intern</option>
+                    <option value="Freelancer">Freelancer</option>
+                    <option value="Consultant">Consultant</option>
+                    <option value="Temporary">Temporary</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="designation"><i class="fas fa-user-tie"></i> Designation:</label>
+                <select name="designation" id="designation" required>
+                    <option value="">-- Select Designation --</option>
+                    <option value="Software Engineer">Software Engineer</option>
+                    <option value="Senior Software Engineer">Senior Software Engineer</option>
+                    <option value="Team Lead">Team Lead</option>
+                    <option value="Project Manager">Project Manager</option>
+                    <option value="HR Executive">HR Executive</option>
+                    <option value="Finance Analyst">Finance Analyst</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="month"><i class="fas fa-calendar-alt"></i> Month:</label>
+                <select name="month" id="month" required>
+                    <option value="">-- Select Month --</option>
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="November">November</option>
+                    <option value="December">December</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="year"><i class="fas fa-calendar"></i> Year:</label>
+                <input type="text" name="year" id="year" maxlength="4" required>
+                <span id="yearError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="joiningDate"><i class="fas fa-calendar-plus"></i> Date of Joining:</label>
+                <input type="date" name="joiningDate" id="joiningDate" required>
+                <span id="joiningDateError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="currentLocation"><i class="fas fa-map-marker-alt"></i> Current Location:</label>
+                <input type="text" name="currentLocation" id="currentLocation" required>
+                <span id="currentLocationError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="dayInput"><i class="fas fa-calendar-day"></i> Days in Month:</label>
+                <input type="number" name="dayInput" id="dayInput" maxlength="2" required>
+                <span id="dayInputError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="workdayInput"><i class="fas fa-briefcase"></i> Work Days:</label>
+                <input type="number" name="workdayInput" id="workdayInput" required>
+                <span id="workdayInputError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="lopInput"><i class="fas fa-minus-circle"></i> Loss of Pay Days:</label>
+                <input type="number" name="lopInput" id="lopInput" required>
+                <span id="lopInputError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="arrearDaysInput"><i class="fas fa-calendar-times"></i> Arrear Days:</label>
+                <input type="number" name="arrearDaysInput" id="arrearDaysInput">
+                <span id="arrearDaysInputError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="bankName"><i class="fas fa-university"></i> Bank Name:</label>
+                <input type="text" name="bankName" id="bankName" required>
+                <span id="bankNameError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="accountNumber"><i class="fas fa-hashtag"></i> Account Number:</label>
+                <input type="text" name="accountNumber" id="accountNumber" required>
+                <span id="accountNumberError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="panNumber"><i class="fas fa-id-card"></i> PAN Number:</label>
+                <input type="text" name="panNumber" id="panNumber" maxlength="10" required>
+                <span id="panNumberError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="pf_no"><i class="fas fa-piggy-bank"></i> Provident Fund No:</label>
+                <input type="text" name="pf_no" id="pf_no">
+            </div>
+            <div class="form-group">
+                <label for="esi_no"><i class="fas fa-medkit"></i> ESI No:</label>
+                <input type="text" name="esi_no" id="esi_no">
+            </div>
+            <div class="form-group">
+                <label for="uan_no"><i class="fas fa-id-card-alt"></i> UAN No:</label>
+                <input type="text" name="uan_no" id="uan_no">
+            </div>
+        </div>
+
+        <h2 class="section-heading"><i class="fas fa-rupee-sign"></i> Earnings</h2>
+        <div class="form-fields">
+            <div class="form-group">
+                <label for="basicPay"><i class="fas fa-money-bill-wave"></i> Basic Salary:</label>
+                <input type="number" name="basicPay" id="basicPay" required>
+                <span id="basicPayError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="hra"><i class="fas fa-home"></i> House Rent Allowance:</label>
+                <input type="number" name="hra" id="hra" required>
+                <span id="hraError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="educationAllowance"><i class="fas fa-book"></i> Education Allowance:</label>
+                <input type="number" name="educationAllowance" id="educationAllowance">
+                <span id="educationAllowanceError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="bonus"><i class="fas fa-gift"></i> Bonus:</label>
+                <input type="number" name="bonus" id="bonus">
+                <span id="bonusError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="otherAllowance"><i class="fas fa-plus-circle"></i> Other Allowance:</label>
+                <input type="number" name="otherAllowance" id="otherAllowance">
+                <span id="otherAllowanceError" class="error-message"></span>
+            </div>
+        </div>
+
+        <h2 class="section-heading"><i class="fas fa-minus-circle"></i> Deductions</h2>
+        <div class="form-fields">
+            <div class="form-group">
+                <label for="professionalTax"><i class="fas fa-file-invoice"></i> Professional Tax:</label>
+                <input type="number" name="professionalTax" id="professionalTax">
+                <span id="professionalTaxError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="lwf"><i class="fas fa-people-carry"></i> Labour Welfare Fund:</label>
+                <input type="number" name="lwf" id="lwf">
+                <span id="lwfError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="epf"><i class="fas fa-piggy-bank"></i> Employee Provident Fund:</label>
+                <input type="number" name="epf" id="epf">
+                <span id="epfError" class="error-message"></span>
+            </div>
+            <div class="form-group">
+                <label for="ppf"><i class="fas fa-university"></i> Public Provident Fund:</label>
+                <input type="number" name="ppf" id="ppf">
+                <span id="ppfError" class="error-message"></span>
+            </div>
+        </div>
+
+        <button type="submit"><i class="fas fa-file-invoice"></i> Generate Pay Slip</button>
+    </form>
+    <p id="sucess-msg"><i class="fas fa-check-circle"></i> Sucessfully Payslip Generated . . . .</p>
+    <script>
+        document.getElementById('payslipForm').addEventListener('submit', function (e) {
+            e.preventDefault(); // prevent actual form submission
+
+            const form = e.target;
+            const formData = {};
+
+            // Get all input elements inside the form
+            const inputs = form.querySelectorAll('input');
+            const selects = form.querySelectorAll('select');
+
+            inputs.forEach(input => {
+                formData[input.name] = input.value;
+            });
+
+            selects.forEach(select => {
+                formData[select.name] = select.value;
+            });
+
+
+            const existingData = JSON.parse(localStorage.getItem("payslipData")) || [];
+
+            // Add the new form data to the array
+            existingData.push(formData);
+
+            // Store the updated array back in localStorage
+            localStorage.setItem('payslipData', JSON.stringify(existingData));
+
+            document.getElementById("sucess-msg").style.display = "block";
+            document.querySelector("form").style.display = "none";
+            console.log("Data Saved");
+
+
+        });
+        // Employee Name Validation
+        const employeeNameInput = document.getElementById("employeeName");
+        const employeeNameError = document.getElementById("employeeNameError");
+
+        employeeNameInput.addEventListener("keypress", function (e) {
+            const char = String.fromCharCode(e.which);
+            if (!/^[A-Za-z\s]$/.test(char) || employeeNameInput.value.length >= 30) {
+                e.preventDefault();
+            }
+        });
+
+        employeeNameInput.addEventListener("input", function () {
+            const value = this.value.trim();
+            if (value.length < 5) {
+                employeeNameError.textContent = "Employee name must be at least 5 characters.";
+                employeeNameError.style.display = "block";
+            } else if (value.length > 30) {
+                employeeNameError.textContent = "Employee name cannot exceed 30 characters.";
+                employeeNameError.style.display = "block";
+            } else {
+                employeeNameError.textContent = "";
+                employeeNameError.style.display = "none";
+            }
+        });
+        // Employee ID Validation
+        const employeeIdInput = document.getElementById("employeeId");
+        const employeeIdError = document.getElementById("employeeIdError");
+
+        employeeIdInput.addEventListener("input", function () {
+            let value = this.value.toUpperCase();
+            if (!value.startsWith("ATS0")) {
+                value = "ATS0" + value.replace(/[^0-9]/g, "");
+            }
+            const prefix = "ATS0";
+            const suffix = value.slice(4).replace(/[^0-9]/g, "");
+            this.value = prefix + suffix.slice(0, 3);
+            validateEmployeeId();
+        });
+
+        function validateEmployeeId() {
+            const value = employeeIdInput.value;
+            const validPattern = /^ATS0\d{3}$/;
+            const isZero = value === "ATS000" || value === "ATS0000";
+            if (!validPattern.test(value) || isZero) {
+                employeeIdError.textContent = isZero
+                    ? "Employee ID cannot be 'ATS000'."
+                    : "Employee ID must be in the format 'ATS0XXX' (3 digits).";
+                employeeIdError.style.display = "block";
+                employeeIdInput.classList.add("invalid");
+                return false;
+            } else {
+                employeeIdError.textContent = "";
+                employeeIdError.style.display = "none";
+                employeeIdInput.classList.remove("invalid");
+                return true;
+            }
+        }
+        const yearInput = document.getElementById("year");
+        const yearError = document.getElementById("yearError");
+
+        yearInput.addEventListener("input", function () {
+            // Remove non-digit characters
+            this.value = this.value.replace(/\D/g, "").slice(0, 4);
+
+            // Validate year length
+            validateYear();
+        });
+
+        function validateYear() {
+            const value = yearInput.value;
+            if (value.length < 4) {
+                yearError.textContent = "Year must be exactly 4 digits.";
+                yearError.style.display = "block";
+                yearInput.classList.add("invalid");
+                return false;
+            } else {
+                yearError.textContent = "";
+                yearError.style.display = "none";
+                yearInput.classList.remove("invalid");
+                return true;
+            }
+        }
+        const currentLocationInput = document.getElementById("currentLocation");
+        const currentLocationError = document.getElementById("currentLocationError");
+
+        currentLocationInput.addEventListener("keypress", function (e) {
+            const char = String.fromCharCode(e.which);
+            if (!/^[A-Za-z\s]$/.test(char) || currentLocationInput.value.length >= 30) {
+                e.preventDefault();
+            }
+        });
+
+        currentLocationInput.addEventListener("input", function () {
+            const value = this.value.trim();
+            if (value.length < 5) {
+                currentLocationError.textContent = "Current location must be at least 5 characters.";
+                currentLocationError.style.display = "block";
+            } else if (value.length > 30) {
+                currentLocationError.textContent = "Current location cannot exceed 30 characters.";
+                currentLocationError.style.display = "block";
+            } else {
+                currentLocationError.textContent = "";
+                currentLocationError.style.display = "none";
+            }
+        });
+        const bankNameInput = document.getElementById("bankName");
+        const bankNameError = document.getElementById("bankNameError");
+
+        bankNameInput.addEventListener("keypress", function (e) {
+            const char = String.fromCharCode(e.which);
+            if (!/^[A-Za-z\s]$/.test(char) || bankNameInput.value.length >= 30) {
+                e.preventDefault();
+            }
+        });
+
+        bankNameInput.addEventListener("input", function () {
+            const value = this.value.trim();
+            if (value.length < 5) {
+                bankNameError.textContent = "Bank name must be at least 3 characters.";
+                bankNameError.style.display = "block";
+            } else if (value.length > 30) {
+                bankNameError.textContent = "Bank name cannot exceed 30 characters.";
+                bankNameError.style.display = "block";
+            } else {
+                bankNameError.textContent = "";
+                bankNameError.style.display = "none";
+            }
+        });
+        const accountNumberInput = document.getElementById("accountNumber");
+        const accountNumberError = document.getElementById("accountNumberError");
+
+        accountNumberInput.addEventListener("input", function () {
+            // Allow only digits and limit to 17 characters
+            this.value = this.value.replace(/\D/g, "").slice(0, 17);
+
+            validateAccountNumber();
+        });
+
+        function validateAccountNumber() {
+            const value = accountNumberInput.value;
+            if (value.length <= 10) {
+                accountNumberError.textContent = "Account number must be more than 10 digits.";
+                accountNumberError.style.display = "block";
+                accountNumberInput.classList.add("invalid");
+                return false;
+            } else {
+                accountNumberError.textContent = "";
+                accountNumberError.style.display = "none";
+                accountNumberInput.classList.remove("invalid");
+                return true;
+            }
+        }
+        const panInput = document.getElementById("panNumber");
+        const panError = document.getElementById("panNumberError");
+
+        panInput.addEventListener("input", function () {
+            // Convert to uppercase and remove all non-alphanumeric characters
+            this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+
+            validatePAN();
+        });
+
+        function validatePAN() {
+            const value = panInput.value;
+            const panPattern = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+
+            if (!panPattern.test(value)) {
+                panError.textContent = "PAN must be in format: 5 letters, 4 digits, 1 letter (e.g., ABCDE1234F).";
+                panError.style.display = "block";
+                panInput.classList.add("invalid");
+                return false;
+            } else {
+                panError.textContent = "";
+                panError.style.display = "none";
+                panInput.classList.remove("invalid");
+                return true;
+            }
+        }
+        const dayInput = document.getElementById("dayInput");
+        const dayInputError = document.getElementById("dayInputError");
+
+        dayInput.addEventListener("input", function () {
+            // Remove non-digit characters and limit to 2 digits
+            this.value = this.value.replace(/\D/g, '').slice(0, 2);
+            validateDayInput();
+        });
+
+        function validateDayInput() {
+            const value = parseInt(dayInput.value, 10);
+            if (isNaN(value) || value < 1 || value > 31) {
+                dayInputError.textContent = "Please enter a valid day between 1 and 31.";
+                dayInputError.style.display = "block";
+                dayInput.classList.add("invalid");
+                return false;
+            } else {
+                dayInputError.textContent = "";
+                dayInputError.style.display = "none";
+                dayInput.classList.remove("invalid");
+                return true;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const workdayInput = document.getElementById("workdayInput");
+            const workdayInputError = document.getElementById("workdayInputError");
+
+            workdayInput.addEventListener("input", function () {
+                // Remove non-digit characters and limit to 2 digits
+                this.value = this.value.replace(/\D/g, '').slice(0, 2);
+                validateWorkdayInput();
+            });
+
+            function validateWorkdayInput() {
+                const value = parseInt(workdayInput.value, 10);
+                if (isNaN(value) || value < 1 || value > 30) {
+                    workdayInputError.textContent = "Please enter a valid workday between 1 and 30.";
+                    workdayInputError.style.display = "block";
+                    workdayInput.classList.add("invalid");
+                    return false;
+                } else {
+                    workdayInputError.textContent = "";
+                    workdayInputError.style.display = "none";
+                    workdayInput.classList.remove("invalid");
+                    return true;
+                }
+            }
+        }); document.addEventListener("DOMContentLoaded", function () {
+            const lopInput = document.getElementById("lopInput");
+            const lopInputError = document.getElementById("lopInputError");
+
+            lopInput.addEventListener("input", function () {
+                // Remove non-digit characters and limit to 2 digits
+                this.value = this.value.replace(/\D/g, '').slice(0, 2);
+                validateLopInput();
+            });
+
+            function validateLopInput() {
+                const value = parseInt(lopInput.value, 10);
+                if (isNaN(value) || value < 0 || value > 99) {
+                    lopInputError.textContent = "Please enter a valid number of days (0-99).";
+                    lopInputError.style.display = "block";
+                    lopInput.classList.add("invalid");
+                    return false;
+                } else {
+                    lopInputError.textContent = "";
+                    lopInputError.style.display = "none";
+                    lopInput.classList.remove("invalid");
+                    return true;
+                }
+            }
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const arrearDaysInput = document.getElementById("arrearDaysInput");
+            const arrearDaysInputError = document.getElementById("arrearDaysInputError");
+
+            arrearDaysInput.addEventListener("input", function () {
+                // Remove non-digit characters and limit to 2 digits
+                this.value = this.value.replace(/\D/g, '').slice(0, 2);
+                validateArrearDaysInput();
+            });
+
+            function validateArrearDaysInput() {
+                const value = parseInt(arrearDaysInput.value, 10);
+                if (isNaN(value) || value < 0 || value > 99) {
+                    arrearDaysInputError.textContent = "Please enter a valid number of days (0-99).";
+                    arrearDaysInputError.style.display = "block";
+                    arrearDaysInput.classList.add("invalid");
+                    return false;
+                } else {
+                    arrearDaysInputError.textContent = "";
+                    arrearDaysInputError.style.display = "none";
+                    arrearDaysInput.classList.remove("invalid");
+                    return true;
+                }
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const joiningDateInput = document.getElementById("joiningDate");
+            const joiningDateError = document.getElementById("joiningDateError");
+
+            function validateJoiningDate() {
+                const today = new Date().toISOString().split("T")[0];
+                const selectedDate = new Date(joiningDateInput.value);
+                const currentDate = new Date(today);
+
+                // Check if a date is selected and if it's not in the past
+                if (joiningDateInput.value && selectedDate >= currentDate) {
+                    joiningDateError.textContent = "Date of joining must be in the past.";
+                    joiningDateError.style.display = "block";
+                    joiningDateInput.classList.add("invalid");
+                } else {
+                    joiningDateError.style.display = "none";
+                    joiningDateInput.classList.remove("invalid");
+                }
+            }
+
+            function restrictYearInput(inputElement) {
+                inputElement.addEventListener('input', function (event) {
+                    const value = event.target.value;
+                    const parts = value.split('-');
+                    if (parts.length > 0 && parts[0].length > 4) {
+                        parts[0] = parts[0].slice(0, 4);
+                        event.target.value = parts.join('-');
+                    }
+                });
+            }
+
+            restrictYearInput(joiningDateInput);
+            joiningDateInput.addEventListener("change", validateJoiningDate);
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const basicPayInput = document.getElementById("basicPay");
+            const hraInput = document.getElementById("hra");
+            const educationAllowanceInput = document.getElementById("educationAllowance");
+            const bonusInput = document.getElementById("bonus");
+            const otherAllowanceInput = document.getElementById("otherAllowance");
+
+            function restrictNumberInput(inputElement) {
+                inputElement.addEventListener("input", function (event) {
+                    // Remove non-digit characters and limit length to 7
+                    this.value = this.value.replace(/[^\d]/g, '').slice(0, 7);
+
+                    // Prevent the letter 'e' (case-insensitive)
+                    if (this.value.toLowerCase().includes('e')) {
+                        this.value = this.value.replace(/e/gi, '');
+                    }
+                });
+
+                // Prevent pasting of 'e'
+                inputElement.addEventListener("paste", function (event) {
+                    const clipboardData = event.clipboardData || window.clipboardData;
+                    const pastedData = clipboardData.getData('text');
+                    if (pastedData.toLowerCase().includes('e')) {
+                        event.preventDefault();
+                        alert("The letter 'e' is not allowed in this field.");
+                    }
+                });
+            }
+
+            restrictNumberInput(basicPayInput);
+            restrictNumberInput(hraInput);
+            restrictNumberInput(educationAllowanceInput);
+            restrictNumberInput(bonusInput);
+            restrictNumberInput(otherAllowanceInput);
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const professionalTaxInput = document.getElementById("professionalTax");
+            const labourWelfareFundInput = document.getElementById("labourWelfareFund");
+            const employeeProvidentFundInput = document.getElementById("employeeProvidentFund");
+            const publicProvidentFundInput = document.getElementById("publicProvidentFund");
+
+            function restrictNumberInput(inputElement) {
+                inputElement.addEventListener("input", function (event) {
+                    this.value = this.value.replace(/[^\d]/g, '').slice(0, 7);
+                    if (this.value.toLowerCase().includes('e')) {
+                        this.value = this.value.replace(/e/gi, '');
+                    }
+                });
+
+                inputElement.addEventListener("paste", function (event) {
+                    const clipboardData = event.clipboardData || window.clipboardData;
+                    const pastedData = clipboardData.getData('text');
+                    if (pastedData.toLowerCase().includes('e')) {
+                        event.preventDefault();
+                        alert("The letter 'e' is not allowed in this field.");
+                    }
+                });
+            }
+
+            restrictNumberInput(professionalTaxInput);
+            restrictNumberInput(labourWelfareFundInput);
+            restrictNumberInput(employeeProvidentFundInput);
+            restrictNumberInput(publicProvidentFundInput);
+        });
+    </script>
+</body>
+
+</html>

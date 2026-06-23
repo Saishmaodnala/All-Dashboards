@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Approval Form</title>
+
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* background: linear-gradient(to right, #dfe9f3, #ffffff); */
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .glass-container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+      border: 1px solid green;
+      color: #333;
+      margin-top: 20px;
+    }
+
+     .glass-container h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      background: linear-gradient(90deg, #8e2de2, #4a00e0);
+      color: white;
+      border-radius: 10px;
+      padding: 18px 0;
+      box-shadow: 0 2px 8px rgba(142, 45, 226, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top controls */
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      align-items: center;
+      gap: 10px; /* Add this line to reduce the gap between items */
+      border-radius:8px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .top-controls .search-bar {
+      width: 45%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .top-controls .filter-status {
+      width: 20%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .clear-btn {
+      background-color: red;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .clear-btn:hover {
+      background-color: darkred;
+    }
+
+    /* Cards */
+    .cards-container {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: none !important;           /* Remove background color */
+      border-top: 6px solid transparent;    /* Default transparent left border */
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 23%;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+      /* pending approved rejected */
+    .card.total {
+      border-top: 6px solid #667eea;
+    }
+
+    .card.pending {
+      border-top: 6px solid #ffb347;
+    }
+
+    .card.approved {
+      border-top: 6px solid #56ab2f;
+    }
+
+    .card.rejected {
+      border-top: 6px solid #00c6ff;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    .card p {
+      font-size: 24px;
+      font-weight: bold;
+      color: black;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table,
+    th,
+    td {
+      border: 1px solid #ddd;
+    }
+
+    th,
+    td {
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #8e2de2;
+      color: white;
+    }
+
+    td button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    td button.approve {
+      background-color: #4caf50;
+      color: green;
+    }
+
+    td button.reject {
+      background-color: #f44336;
+      color: white;
+    }
+
+    td button:hover {
+      opacity: 0.8;
+    }
+
+    .view-deatils span {
+      background-color: rgb(64, 64, 191);
+      color: #fff;
+      width: 120px;
+      text-align: center;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .statusSelect {
+      padding: 8px 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark transparent background */
+}
+
+/* Modal content box */
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+    cursor: pointer;
+}
+
+/* Info section layout */
+.info-section {
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.info-section h3 {
+    /* color: #333; */
+    color: purple;
+    text-decoration: underline;
+    margin-bottom: 0.75rem;
+}
+
+.info-section p {
+    margin: 0.4rem 0;
+}
+.container{
+    padding-left: 30px;
+}
+#personal-info h1{
+    margin-bottom: 30px;
+}
+.view-details-btn{
+  cursor: pointer;
+  padding:10px 20px;
+  border-radius:5px;
+}
+.view-details-btn:hover{
+  background-color: purple;
+  color:white;
+}
+#heading{
+  color: purple;
+}
+
+/* Filter by Status Section */
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Reduce gap between label and select */
+  margin-right: 0; /* Remove any extra margin */
+}
+
+.filter-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.filter-select {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f3f3f3;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-select:focus {
+  border-color: #8e2de2;
+  box-shadow: 0 0 5px rgba(142, 45, 226, 0.5);
+  outline: none;
+}
+
+.filter-select:hover {
+  border-color: #8e2de2;
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="glass-container">
+    <h2><i class="fas fa-clipboard-check"></i> HR LEAVE APPROVAL FORM</h2>
+
+    <div class="top-controls">
+      <!-- Search Bar -->
+      <input id="searchInput" type="text" class="search-bar" placeholder="Search by Employee Name or ID" />
+
+      <!-- Filter By Status -->
+      <div class="filter-section">
+        <span class="filter-label">Filter by Status:</span>
+        <select class="filter-select" id="statusFilter">
+          <option value="all"> All</option>        
+          <option value="pending">Pending</option> 
+          <option value="approved">Approved</option> 
+          <option value="rejected">Rejected</option> 
+        </select>
+      </div>
+
+      <!-- Clear All Details Button -->
+      <button class="clear-btn">Clear All Details</button>
+    </div>
+
+    <!-- Cards displaying the requests data -->
+    <div class="cards-container">
+      <div class="card total">
+        <h3>Total Requests</h3>
+        <p>0</p>
+      </div>
+      <div class="card pending">
+        <h3>Pending Requests</h3>
+        <p>0</p>
+      </div>
+      <div class="card approved">
+        <h3>Approved Leaves</h3>
+        <p>0</p>
+      </div>
+      <div class="card rejected">
+        <h3>Rejected Leaves</h3>
+        <p>0</p>
+      </div>
+    </div>
+
+    <!-- Leave Requests Table -->
+    <table id="employeeTable">
+      <thead>
+        <tr>
+          <th><i class="fas fa-user"></i> Employee Name</th>
+          <th><i class="fas fa-id-badge"></i> Employee ID</th>
+          <th><i class="fas fa-tasks"></i> Status</th>
+          <th><i class="fas fa-clipboard-check"></i> Action</th>
+          <th><i class="fas fa-info-circle"></i> Details</th>
+        </tr>
+      </thead>
+
+      <tbody id="employeeTableBody">
+        <!-- No rows inside tbody yet -->
+        <p id="emptyState"></p> 
+      </tbody>
+      
+    </table>
+  </div>
+  <div id="detailsModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div class="container">
+           
+            <div id="personal-info" class="info-section">
+                <h1 id="heading">Leave Request Details</h1>
+                <p><strong>Employee Name:</strong> <span id="fullName"></span></p>
+                <p><strong>Employee ID:</strong> <span id="e-id"></span></p>
+                <p><strong>Start Date:</strong> <span id="start-date"></span></p>
+                <p><strong>End Date:</strong> <span id="end-date"></span></p>
+                <p><strong>Reason for Leave:</strong> <span id="reason"></span></p>
+        </div>
+    </div>
+</div>
+
+<script>
+  const storedData = JSON.parse(localStorage.getItem("leaveForm")) || [];
+  
+  let clearBtn = document.querySelector('.clear-btn');
+  let employeeTableBody = document.querySelector('#employeeTableBody');
+  let searchInput = document.querySelector('#searchInput');
+  let statusFilter = document.querySelector('#statusFilter');
+  
+  const modal = document.getElementById("detailsModal");
+  const closeBtn = document.querySelector(".close-btn");
+  
+  closeBtn.addEventListener("click", function () {
+      modal.style.display = "none";
+  });
+  
+  function checkStatus(selectElement, index) {
+      if (selectElement.value === "approved" || selectElement.value === "rejected") {
+          selectElement.disabled = true;
+      }
+      storedData[index].status = selectElement.value;
+      localStorage.setItem("leaveForm", JSON.stringify(storedData));
+      updateStats();
+  }
+  
+  function updateStats() {
+      employeeTableBody.innerHTML = "";
+      getAllUsers();
+  
+      document.querySelector('.total p').innerText = storedData.length;
+      let pending = 0, approved = 0, rejected = 0;
+  
+      storedData.forEach(emp => {
+          const status = emp.status.toLowerCase();
+          if (status === 'pending') pending++;
+          else if (status === 'approved') approved++;
+          else if (status === 'rejected') rejected++;
+      });
+  
+      document.querySelector('.pending p').innerText = pending;
+      document.querySelector('.approved p').innerText = approved;
+      document.querySelector('.rejected p').innerText = rejected;
+  }
+  
+  function getEmployeeBy(status) {
+      let count = 0;
+      employeeTableBody.innerHTML = "";
+      storedData.forEach((emp, i) => {
+          if (emp.status.toLowerCase() === status) {
+              createEmployeeRow(emp, i);
+              count++;
+          }
+      });
+      viewDetailsAll();
+  }
+  
+  function getAllUsers() {
+      employeeTableBody.innerHTML = "";
+      storedData.forEach((emp, i) => createEmployeeRow(emp, i));
+      viewDetailsAll();
+  }
+  
+  function createEmployeeRow(emp, index) {
+      let new_row = document.createElement("tr");
+      new_row.innerHTML = `
+          <td>${emp.employeeName}</td>
+          <td>${emp.employeeId}</td>
+          <td>
+              <select class="statusSelect" onchange="checkStatus(this, ${index})">
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+              </select>
+          </td>
+          <td class="request-status">LEAVE ${emp.status.toUpperCase()}</td>
+          <td class="view-details">
+              <span data-index="${index}" class="view-details-btn">View Details</span>
+          </td>
+      `;
+  
+      employeeTableBody.append(new_row);
+      const select_ = new_row.querySelector(".statusSelect");
+      select_.value = emp.status.toLowerCase();
+  
+      const requestStatus = new_row.querySelector(".request-status");
+  
+      if (select_.value === "approved") {
+          select_.disabled = true;
+          select_.style.border = "1px solid green";
+          select_.style.color = "green";
+          requestStatus.style.color = "green";
+      } else if (select_.value === "rejected") {
+          select_.disabled = true;
+          select_.style.border = "1px solid red";
+          select_.style.color = "red";
+          requestStatus.style.color = "red";
+      } else {
+          select_.style.border = "1px solid blue";
+          select_.style.color = "blue";
+          requestStatus.style.color =  "blue";
+      }
+  }
+  
+  clearBtn.addEventListener("click", () => {
+      if (confirm("Are you sure you want to clear all leave requests?")) {
+          localStorage.removeItem("leaveForm");
+          storedData.length = 0;
+          updateStats();
+      }
+  });
+  
+  searchInput.addEventListener("input", () => {
+      let filter = searchInput.value.toLowerCase();
+      employeeTableBody.innerHTML = "";
+      let count = 0;
+      storedData.forEach((emp, i) => {
+          if (emp.employeeName.toLowerCase().includes(filter) || emp.employeeId.toLowerCase().includes(filter)) {
+              createEmployeeRow(emp, i);
+              count++;
+          }
+      });
+      viewDetailsAll();
+      if (filter === "") getAllUsers();
+  });
+  
+  statusFilter.addEventListener("change", () => {
+      let selected = statusFilter.value.toLowerCase();
+      if (selected === "all") getAllUsers();
+      else getEmployeeBy(selected);
+  });
+  
+  function viewDetailsAll() {
+      const detailButtons = document.querySelectorAll(".view-details-btn");
+      detailButtons.forEach(btn => {
+          btn.addEventListener("click", function () {
+              modal.style.display = "block";
+              const index = this.getAttribute("data-index");
+              const employee = storedData[index];
+  
+              document.getElementById('fullName').textContent = employee.employeeName;
+              document.getElementById('e-id').textContent = employee.employeeId;
+              document.getElementById('start-date').textContent = employee.startDate;
+              document.getElementById('end-date').textContent = employee.endDate;
+              document.getElementById('reason').textContent = employee.reason;
+          });
+      });
+  }
+  
+  window.onload = updateStats;
+  </script>
+</body>
+</html>

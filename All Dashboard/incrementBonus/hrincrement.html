@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>HR Bonus/Increment Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .form-card {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      max-width: 1100px;
+      width: 100%;
+      overflow: hidden;
+      border: 2px solid purple;
+    }
+
+    .form-header {
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      color: #fff;
+      background: linear-gradient(90deg, #7f00ff, #e100ff);
+      padding: 20px;
+      border-radius: 12px;
+      animation: slideFade 1s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .form-header i {
+      color: #fff;
+      font-size: 22px;
+    }
+
+    @keyframes slideFade {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    label i {
+      color: #7f00ff;
+      margin-right: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    button {
+      width: 30%;
+      padding: 14px;
+      font-size: 16px;
+      background: linear-gradient(90deg, #7f00ff, #e100ff);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      display: block;
+      margin: 20px auto 10px auto;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #7f00ff, #e100ff);
+    }
+
+    .message {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 13px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    input.invalid,
+    textarea.invalid {
+      border-color: red;
+    }
+
+    @media screen and (max-width: 600px) {
+      .form-card {
+        padding: 25px 20px;
+      }
+
+      .form-header {
+        font-size: 22px;
+      }
+
+      button {
+        width: 50%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-card">
+    <div class="form-header">
+      <i class="fas fa-clipboard-check"></i> HR Bonus/Increment Panel
+    </div>
+
+    <div class="form-group">
+      <label for="employeeId"><i class="fas fa-id-badge"></i>Employee ID</label>
+      <input type="text" id="employeeId" placeholder="Enter Employee ID" maxlength="7" />
+      <div id="employeeIdError" class="error-message"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="empName"><i class="fas fa-user"></i>Employee Name</label>
+      <input type="text" id="empName" placeholder="Enter Employee Name" maxlength="30" />
+      <div id="empNameError" class="error-message"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="department"><i class="fas fa-building"></i>Department</label>
+      <select id="department" name="department" required>
+        <option value="">--Select Department--</option>
+        <option value="hr">Human Resources</option>
+        <option value="it">Information Technology</option>
+        <option value="sales">Sales</option>
+        <option value="marketing">Marketing</option>
+        <option value="finance">Finance</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="bonusType"><i class="fas fa-gift"></i>Bonus Type</label>
+      <select id="bonusType">
+        <option value="">-- Select Type --</option>
+        <option value="Increment">Increment</option>
+        <option value="Bonus">Bonus</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="amount"><i class="fas fa-rupee-sign"></i>Amount (₹)</label>
+      <input type="number" id="amount" placeholder="Enter Amount" min="1" />
+    </div>
+
+    <div class="form-group">
+      <label for="reason"><i class="fas fa-comment-alt"></i>Reason</label>
+      <textarea id="reason" placeholder="Enter reason for increment or bonus"></textarea>
+      <div id="reasonError" class="error-message"></div>
+    </div>
+
+    <button onclick="submitBonus()">Submit</button>
+
+    <div class="message" id="messageBox"></div>
+  </div>
+
+  <script>
+    const employeeIdInput = document.getElementById("employeeId");
+    const employeeIdError = document.getElementById("employeeIdError");
+    employeeIdInput.addEventListener("input", function () {
+      let val = this.value.toUpperCase();
+      if (!val.startsWith("ATS0")) {
+        val = "ATS0" + val.replace(/[^0-9]/g, "");
+      } else {
+        val = "ATS0" + val.slice(4).replace(/[^0-9]/g, "").slice(0, 3);
+      }
+      this.value = val;
+      validateEmployeeId();
+    });
+
+    function validateEmployeeId() {
+      const value = employeeIdInput.value;
+      const validPattern = /^ATS0\d{3}$/;
+      const isZero = value === "ATS000" || value === "ATS0000";
+
+      if (!validPattern.test(value) || isZero) {
+        employeeIdError.textContent = isZero
+          ? "Employee ID cannot be 'ATS000'."
+          : "Employee ID must be in the format 'ATS0XXX' (3 digits).";
+        employeeIdError.style.display = "block";
+        employeeIdInput.classList.add("invalid");
+        return false;
+      } else {
+        employeeIdError.textContent = "";
+        employeeIdError.style.display = "none";
+        employeeIdInput.classList.remove("invalid");
+        return true;
+      }
+    }
+
+    const empNameInput = document.getElementById("empName");
+    const empNameError = document.getElementById("empNameError");
+    empNameInput.addEventListener("keypress", function (e) {
+      const char = String.fromCharCode(e.which);
+      if (!/^[A-Za-z\s]$/.test(char) || empNameInput.value.length >= 30) {
+        e.preventDefault();
+      }
+    });
+
+    empNameInput.addEventListener("input", function () {
+      const value = this.value.trim();
+      if (value.length < 5) {
+        empNameError.textContent = "Employee name must be at least 5 characters.";
+        empNameError.style.display = "block";
+        empNameInput.classList.add("invalid");
+      } else if (value.length > 30) {
+        empNameError.textContent = "Employee name cannot exceed 30 characters.";
+        empNameError.style.display = "block";
+        empNameInput.classList.add("invalid");
+      } else {
+        empNameError.textContent = "";
+        empNameError.style.display = "none";
+        empNameInput.classList.remove("invalid");
+      }
+    });
+
+    const reasonInput = document.getElementById("reason");
+    const reasonError = document.getElementById("reasonError");
+    reasonInput.addEventListener("input", function () {
+      const value = this.value.trim();
+      if (value.length < 5) {
+        reasonError.textContent = "Reason must be at least 5 characters.";
+        reasonError.style.display = "block";
+        reasonInput.classList.add("invalid");
+      } else {
+        reasonError.textContent = "";
+        reasonError.style.display = "none";
+        reasonInput.classList.remove("invalid");
+      }
+    });
+
+    function submitBonus() {
+      const empId = employeeIdInput.value.trim();
+      const empName = empNameInput.value.trim();
+      const department = document.getElementById("department").value.trim();
+      const type = document.getElementById("bonusType").value;
+      const amount = document.getElementById("amount").value.trim();
+      const reason = reasonInput.value.trim();
+      const messageBox = document.getElementById("messageBox");
+
+      if (!validateEmployeeId()) {
+        messageBox.className = "message error";
+        messageBox.innerText = "⚠️ Please enter a valid Employee ID.";
+        return;
+      }
+
+      if (empName.length < 5 || empName.length > 30) {
+        messageBox.className = "message error";
+        messageBox.innerText = "⚠️ Please enter a valid Employee Name (5-30 letters).";
+        return;
+      }
+
+      if (reason.length < 5) {
+        reasonError.textContent = "Reason must be at least 5 characters.";
+        reasonError.style.display = "block";
+        reasonInput.classList.add("invalid");
+        messageBox.className = "message error";
+        messageBox.innerText = "⚠️ Please enter a valid reason.";
+        return;
+      }
+
+      if (!empId || !empName || !department || !type || !amount || !reason) {
+        messageBox.className = "message error";
+        messageBox.innerText = "⚠️ Please fill in all fields.";
+        return;
+      }
+
+      if (Number(amount) <= 0) {
+        messageBox.className = "message error";
+        messageBox.innerText = "⚠️ Amount must be greater than zero.";
+        return;
+      }
+
+      const entry = {
+        empId,
+        empName,
+        department,
+        type,
+        amount,
+        reason,
+        status: "Approved",
+        date: new Date().toLocaleDateString()
+      };
+
+      let data = JSON.parse(localStorage.getItem("proposals") || "[]");
+      data.push(entry);
+      localStorage.setItem("proposals", JSON.stringify(data));
+
+      messageBox.className = "message success";
+      messageBox.innerText = "✅ Bonus/Increment approved successfully.";
+
+      employeeIdInput.value = "";
+      empNameInput.value = "";
+      document.getElementById("department").value = "";
+      document.getElementById("bonusType").value = "";
+      document.getElementById("amount").value = "";
+      reasonInput.value = "";
+
+      employeeIdError.textContent = "";
+      empNameError.textContent = "";
+      reasonError.textContent = "";
+      employeeIdInput.classList.remove("invalid");
+      empNameInput.classList.remove("invalid");
+      reasonInput.classList.remove("invalid");
+    }
+  </script>
+</body>
+</html>

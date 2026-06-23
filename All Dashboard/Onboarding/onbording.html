@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Onboarding Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+    font-family: 'Segoe UI', sans-serif;
+    /* background: #f7f7f9; */
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+.form-container {
+    width: 110%;
+    max-width: 1500px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    border: 2px solid green;
+    transition: all 0.3s ease;
+}
+.form-container:hover {
+    box-shadow: 0 0 15px rgba(72, 156, 255, 0.8);
+    border-color: #6fa3f2;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+    animation: glowText 2.5s ease-in-out-infinite;
+}
+h1 i {
+    margin-right: 10px;
+    color: #6fa3f2;
+}
+.form-banner {
+    background: linear-gradient(to right, #9b4dca);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.form-banner h1 {
+    margin: 0;
+    font-size: 2em;
+}
+.form-banner p {
+    margin: 10px 0 0;
+    font-size: 1.1em;
+}
+h2 {
+    color: green;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 6px;
+}
+.form-row {
+    display: flex;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.form-row label {
+    flex: 0 0 200px;
+    font-weight: bold;
+    margin-right:40px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.form-row input,
+.form-row select {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: lavender;
+}
+.error-msg {
+    color: red;
+    font-size: 0.9em;
+    margin-left: 240px;
+    margin-top: 1px;
+    flex-basis: 100%;
+}
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+button {
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 10px;
+}
+button:hover {
+    background-color: #0056b3;
+}
+.form-section {
+    display: none;
+}
+.form-section.active {
+    display: block;
+}
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+}
+.remove-btn {
+    margin-top: 10px;
+    background-color: crimson;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: 2px;
+    display: none;
+}
+.submitted-details {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+}
+.submitted-details h3 {
+    margin-top: 0;
+    color: green;
+}
+.add-education-btn {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    float: right;
+    margin-bottom: 20px;
+}
+.add-education-btn:hover {
+    background-color: green;
+}
+.remove-education {
+    position: absolute;
+    top: -30px;
+    right: 10px;
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.remove-education:hover {
+    background-color: red;
+}
+.education-block {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f9f9f9;
+}
+.add-employment-btn {
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    float: right;
+    margin-bottom: 20px;
+}
+.add-employment-btn:hover {
+    background-color: green;
+}
+.remove-employment {
+    position: absolute;
+    top: -30px;
+    right: 10px;
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.remove-employment:hover {
+    background-color: red;
+}
+.employment-block {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f9f9f9;
+}
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="form-banner">
+            <h1>🚀 EMPLOYEE ONBOARDING FORM</h1>
+            <p>Please fill in the details below to complete the onboarding process.</p>
+        </div>
+
+        <form id="onboardingForm" novalidate>
+            <div id="successMessage"
+                style="display: none; color: green; font-weight: bold; margin-bottom: 20px; text-align: center; font-size:25px;">
+                ✅ Successfully Submitted!
+            </div>
+
+            <!-- Step 1: Personal Details -->
+
+            <div class="form-section active" id="step1">
+                <h2>Personal Details</h2>
+                <div class="form-row">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" required pattern="^[A-Za-z\s]+$"
+                        title="Full name must only contain letters and spaces" placeholder="Enter Full Name">
+                    <div class="error-msg" id="nameError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter Email">
+                    <div class="error-msg" id="emailError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="phoneNumber">Phone Number *</label>
+                    <input type="text" id="phoneNumber" name="phoneNumber" required placeholder="Enter Phone Number">
+                    <div class="error-msg" id="phoneError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required>
+                    <div class="error-msg" id="dobError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">-- Select Gender --</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="marital">Marital Status *</label>
+                    <select id="marital" name="marital" required>
+                        <option value="">-- Select Status --</option>
+                        <option>Single</option>
+                        <option>Married</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="bloodgroup">Blood Group *</label>
+                    <select id="bloodgroup" name="bloodgroup" required>
+                        <option value="">-- Select Status --</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="guardianName">Guardian Name *</label>
+                    <input type="text" id="guardianName" name="guardianName" required pattern="^[A-Za-z\s]+$"
+                        title="Guardian name must only contain letters and spaces" placeholder="Enter Guardian Name">
+                    <div class="error-msg" id="guardianError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="pancard">PAN *</label>
+                    <input type="text" id="pancard" name="pancard" maxlength="10" required
+                        placeholder="Enter Pan Number">
+                    <div class="error-msg" id="panError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="Panfile">Upload PAN Document *</label>
+                    <input type="file" id="Panfile" name="Panfile" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+                <div class="form-row">
+                    <label for="adhar">Aadhar *</label>
+                    <input type="text" id="adhar" name="adhar" maxlength="12" required placeholder="Enter Adhar Number">
+                    <div class="error-msg" id="adharError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="adharfile">Upload Adhar Document *</label>
+                    <input type="file" id="adharfile" name="adharfile" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+                <div class="form-row">
+                    <label for="passport">Passport *</label>
+                    <input type="text" id="passport" name="passport" maxlength="8" required
+                        placeholder="Enter Passport (e.g., A1234567)">
+                    <div class="error-msg" id="passportError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="Passportfile">Upload Passport Document *</label>
+                    <input type="file" id="Passportfile" name="Passportfile" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+                <div class="form-row">
+                    <label for="voterid">Voter ID</label>
+                    <input type="text" id="voterid" name="voterid" maxlength="10" required placeholder="Enter Voter ID">
+                    <div class="error-msg" id="voterError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="voteridfile">Upload Voter ID Document *</label>
+                    <input type="file" id="voteridfile" name="voteridfile" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="validateStep1()">Next</button>
+                </div>
+            </div>
+
+            
+            <!-- Step 2: Address Details -->
+
+            <div class="form-section" id="step2">
+                <h2>Address Details</h2>
+                <div class="form-row">
+                    <label for="currentAddress">Current Address *</label>
+                    <input type="text" id="currentAddress" name="currentAddress" required
+                        placeholder="Enter Current Address">
+                    <div class="error-msg" id="addressError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="area">Area *</label>
+                    <input type="text" id="area" name="area" required placeholder="Enter Area Name">
+                    <div class="error-msg" id="areaError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" required placeholder="Enter City Name">
+                    <div class="error-msg" id="cityError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="state">State *</label>
+                    <input type="text" id="state" name="state" required placeholder="Enter State Name">
+                    <div class="error-msg" id="stateError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="country">Country *</label>
+                    <input type="text" id="country" name="country" required placeholder="Enter Country Name">
+                    <div class="error-msg" id="countryError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="pincode">Pincode *</label>
+                    <input type="text" id="pincode" name="pincode" maxlength="6" required placeholder="Enter Pincode">
+                    <div class="error-msg" id="pincodeError"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="prevStep()">Previous</button>
+                    <button type="button" onclick="validateStep2()">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Education Details -->
+            <div class="form-section" id="step3">
+                <h2>Education Details</h2>
+
+                <div id="educationContainer">
+                    <div class="education-block">
+                        <div class="form-row">
+                            <label>Higher Qualification *</label>
+                            <input type="text" class="higherQualification" id="higherQualification"
+                                name="higherQualification" placeholder="Enter Qualification" />
+                            <div class="error-msg higherQualificationError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>University *</label>
+                            <input type="text" class="university" id="university" name="university"
+                                placeholder="Enter University Name" />
+                            <div class="error-msg universityError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>Year of Passing *</label>
+                            <input type="text" class="yearOfPassing" id="yearOfPassing" name="yearOfPassing"
+                                maxlength="4" required placeholder="Enter Year Of Passing" />
+                            <div class="error-msg yearOfPassingError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>Percentage *</label>
+                            <input type="text" class="percentage" id="percentage" name="percentage" maxlength="3"
+                                required placeholder="Enter Percentage" />
+                            <div class="error-msg percentageError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>Specialization *</label>
+                            <input type="text" class="specialization" id="specialization" name="specialization" required
+                                placeholder="Enter Specialization" />
+                            <div class="error-msg specializationError"></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="add-education-btn" onclick="addEducation()">+Add</button>
+
+                <div class="form-actions">
+                    <button type="button" onclick="prevStep()">Previous</button>
+                    <button type="button" onclick="validateStep3()">Next</button>
+                </div>
+            </div>
+
+
+            <!-- Step 4: Employment Details -->
+            <div class="form-section" id="step4">
+                <h2>Employment Details</h2>
+
+                <div id="employmentContainer">
+                    <div class="employment-block">
+                        <div class="form-row">
+                            <label>Previous Company Name *</label>
+                            <input type="text" id="companyName" class="companyName" name="companyName" required
+                                placeholder="Enter Company Name" />
+                            <div class="error-msg companyNameError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>Designation *</label>
+                            <input type="text" id="designation" class="designation" name="designation" required
+                                placeholder="Enter Designation" />
+                            <div class="error-msg designationError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>Duration *</label>
+                            <input type="text" id="duration" class="duration" name="duration" required
+                                placeholder="Enter Duration (e.g., '1 month')" />
+                            <div class="error-msg durationError"></div>
+                        </div>
+                        <div class="form-row">
+                            <label>Reason for Leaving *</label>
+                            <input type="text" class="reasonForLeaving" name="reasonForLeaving" required
+                                placeholder="Enter Reason for Leaving" />
+                            <div class="error-msg reasonError"></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="add-employment-btn" onclick="addEmployment()">+Add</button>
+
+                <div class="form-actions">
+                    <button type="button" onclick="prevStep()">Previous</button>
+                    <button type="button" onclick="validateStep4()">Next</button>
+                </div>
+            </div>
+
+
+            <!-- Step 5: Bank Details -->
+            <div class="form-section" id="step5">
+                <h2>Bank Details</h2>
+
+                <div class="form-row">
+                    <label for="bankName">Bank Name *</label>
+                    <input type="text" id="bankName" name="bankName" required placeholder="Enter Bank Name" />
+                    <div class="error-msg" id="bankNameError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="accountNumber">Account Number *</label>
+                    <input type="text" id="accountNumber" name="accountNumber" required
+                        placeholder="Enter Account Number" />
+                    <div class="error-msg" id="accountNumberError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="branchName">Branch Name *</label>
+                    <input type="text" id="branchName" name="branchName" required placeholder="Enter Branch Name" />
+                    <div class="error-msg" id="branchNameError"></div>
+                </div>
+                <div class="form-row">
+                    <label for="ifscCode">IFSC Code *</label>
+                    <input type="text" id="ifscCode" name="ifscCode" required placeholder="Enter IFSC Code" />
+                    <div class="error-msg" id="ifscCodeError"></div>
+                </div>
+
+                <div class="form-row" style="display: none;">
+                    <label for="status">Select Status of Application *</label>
+                    <input type="text" id="status" name="status" value="Pending" readonly
+                        placeholder="Status: Pending" />
+                </div>
+
+
+                <div class="form-actions" style="margin-top: 30px;">
+                    <button type="button" onclick="prevStep()">Previous</button>
+                    <button type="submit" id="submit-all" onclick="validateStep5()">Submit All Details</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+    <script>
+        function submitAllDetails_2() {
+    document.querySelector("#onboardingForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // prevent page reload
+
+        const form = e.target;
+        const inputs = form.querySelectorAll("input");
+        const options = form.querySelectorAll("select");
+        const user = {};
+
+        // Get the education blocks data (as we did before)
+        const educationBlocks = document.querySelectorAll(".education-block");
+        const educationDetails = [];
+
+        educationBlocks.forEach(block => {
+            const blockData = {};
+            block.querySelectorAll("input").forEach(input => {
+                if (input.name) {
+                    blockData[input.name] = input.value;
+                }
+            });
+            educationDetails.push(blockData);
+        });
+
+        // Get the employment blocks data
+        const employmentBlocks = document.querySelectorAll(".employment-block");
+        const employmentDetails = [];
+
+        employmentBlocks.forEach(block => {
+            const blockData = {};
+            block.querySelectorAll("input").forEach(input => {
+                if (input.name) {
+                    blockData[input.name] = input.value;
+                }
+            });
+            employmentDetails.push(blockData);
+        });
+
+        // Collect data from other inputs and selects (as before)
+        inputs.forEach(input => {
+            if (input.name) {
+                user[input.name] = input.value;
+            }
+        });
+
+        options.forEach(option => {
+            if (option.name) {
+                user[option.name] = option.value;
+            }
+        });
+
+        // Add the collected education and employment details to the user object
+        user.education = educationDetails;
+        user.employment = employmentDetails;
+
+        // Get existing data from localStorage, or initialize as an empty array
+        const storedData = JSON.parse(localStorage.getItem("userData")) || [];
+
+        // Push the new user data into the array
+        storedData.push(user);
+
+        // Store the updated data back into localStorage
+        localStorage.setItem("userData", JSON.stringify(storedData));
+        let step5 = document.querySelector("#step5");
+        step5.style.display = "none";
+    });
+
+}
+
+
+
+function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.style.display = "block";
+}
+function clearErrors() {
+    const errorMessages = document.querySelectorAll(".error-msg, .error");
+    errorMessages.forEach(el => {
+        el.textContent = "";
+        el.style.display = "none";
+    });
+}
+function showStep(stepNumber) {
+    const steps = document.querySelectorAll(".form-section");
+    steps.forEach((step, index) => {
+        step.style.display = (index === stepNumber - 1) ? "block" : "none";
+        step.classList.toggle("active", index === stepNumber - 1);
+    });
+}
+document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('fullname').addEventListener('input', validateName);
+    document.getElementById('email').addEventListener('input', validateEmail);
+    document.getElementById('phoneNumber').addEventListener('input', validatePhone);
+    document.getElementById('guardianName').addEventListener('input', validateGuardianName);
+    document.getElementById('pancard').addEventListener('input', validatePAN);
+    document.getElementById('adhar').addEventListener('input', validateAadhar);
+    document.getElementById('passport').addEventListener('input', validatePassport);
+    document.getElementById('voterid').addEventListener('input', validateVoterID);
+
+    document.getElementById('phoneNumber').addEventListener('keypress', allowOnlyNumbers);
+    document.getElementById('adhar').addEventListener('keypress', allowOnlyNumbers);
+
+    document.getElementById('fullname').addEventListener('keypress', allowOnlyLetters);
+    document.getElementById('guardianName').addEventListener('keypress', allowOnlyLetters);
+
+    document.getElementById('area').addEventListener('keypress', allowOnlyLetters);
+    document.getElementById('city').addEventListener('keypress', allowOnlyLetters);
+    document.getElementById('state').addEventListener('keypress', allowOnlyLetters);
+    document.getElementById('country').addEventListener('keypress', allowOnlyLetters);
+
+    document.getElementById('pincode').addEventListener('keypress', allowOnlyNumbers);
+});
+
+function allowOnlyLetters(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault();
+    }
+}
+
+function allowOnlyNumbers(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^\d$/.test(char)) {
+        e.preventDefault();
+    }
+}
+function validateName() {
+    const nameInput = document.getElementById('fullname');
+    const nameError = document.getElementById('nameError');
+    const nameValue = nameInput.value.trim();
+    const nameRegex = /^[A-Za-z\s]+$/;
+
+    if (!nameValue) {
+        nameError.textContent = 'Full name is required';
+        return false;
+    } else if (!nameRegex.test(nameValue)) {
+        nameError.textContent = 'Full name must only contain letters and spaces';
+        return false;
+    } else if (nameValue.length < 5) {
+        nameError.textContent = 'Full name must be at least 5 characters';
+        return false;
+    } else if (nameValue.length > 30) {
+        nameError.textContent = 'Full name cannot exceed 30 characters';
+        return false;
+    } else {
+        nameError.textContent = '';
+        return true;
+    }
+}
+function validateEmail() {
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const emailValue = emailInput.value.trim();
+    const validDomains = /@(gmail\.com|yahoo\.com|outlook\.com)$/i;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailValue) {
+        emailError.textContent = 'Email is required';
+        return false;
+    } else if (!emailRegex.test(emailValue)) {
+        emailError.textContent = 'Please enter a valid email address';
+        return false;
+    } else if (!validDomains.test(emailValue)) {
+        emailError.textContent = 'Only gmail.com, yahoo.com, or outlook.com emails are allowed';
+        return false;
+    } else {
+        emailError.textContent = '';
+        return true;
+    }
+}
+
+function validatePhone() {
+    const phoneInput = document.getElementById('phoneNumber');
+    const phoneError = document.getElementById('phoneError');
+    const phoneValue = phoneInput.value.trim();
+
+    if (!phoneValue) {
+        phoneError.textContent = 'Phone number is required';
+        return false;
+    } else if (phoneValue.length !== 10) {
+        phoneError.textContent = 'Phone number must be exactly 10 digits';
+        return false;
+    } else {
+        phoneError.textContent = '';
+        return true;
+    }
+}
+
+function validateGuardianName() {
+    const guardianInput = document.getElementById('guardianName');
+    const guardianError = document.getElementById('guardianError');
+    const guardianValue = guardianInput.value.trim();
+    const nameRegex = /^[A-Za-z\s]+$/;
+
+    if (!guardianValue) {
+        guardianError.textContent = 'Guardian name is required';
+        return false;
+    } else if (!nameRegex.test(guardianValue)) {
+        guardianError.textContent = 'Guardian name must only contain letters and spaces';
+        return false;
+    } else if (guardianValue.length < 5) {
+        guardianError.textContent = 'Guardian name must be at least 5 characters';
+        return false;
+    } else if (guardianValue.length > 30) {
+        guardianError.textContent = 'Guardian name cannot exceed 30 characters';
+        return false;
+    } else {
+        guardianError.textContent = '';
+        return true;
+    }
+}
+
+function validatePAN() {
+    const panInput = document.getElementById('pancard');
+    const panError = document.getElementById('panError');
+    const panValue = panInput.value.trim().toUpperCase();
+    const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+
+    panInput.value = panValue;
+
+    if (!panValue) {
+        panError.textContent = 'PAN is required';
+        return false;
+    } else if (!panRegex.test(panValue)) {
+        panError.textContent = 'PAN must be in format ABCDE1234F (5 letters, 4 numbers, 1 letter)';
+        return false;
+    } else {
+        panError.textContent = '';
+        return true;
+    }
+}
+
+document.getElementById('pancard').addEventListener('keypress', function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z0-9]$/.test(char)) {
+        e.preventDefault();
+    }
+});
+
+function validateAadhar() {
+    const aadharInput = document.getElementById('adhar');
+    const aadharError = document.getElementById('adharError');
+    const aadharValue = aadharInput.value.trim();
+
+    if (!aadharValue) {
+        aadharError.textContent = 'Aadhar number is required';
+        return false;
+    } else if (aadharValue.length !== 12) {
+        aadharError.textContent = 'Aadhar number must be exactly 12 digits';
+        return false;
+    } else {
+        aadharError.textContent = '';
+        return true;
+    }
+}
+
+function validatePassport() {
+    const passportInput = document.getElementById('passport');
+    const passportError = document.getElementById('passportError');
+    const passportValue = passportInput.value.trim().toUpperCase();
+    const passportRegex = /^[A-Z0-9]{8}$/;
+
+    passportInput.value = passportValue;
+
+    if (!passportValue) {
+        passportError.textContent = 'Passport number is required';
+        return false;
+    } else if (!passportRegex.test(passportValue)) {
+        passportError.textContent = 'Please enter a valid 8-character passport number';
+        return false;
+    } else {
+        passportError.textContent = '';
+        return true;
+    }
+}
+
+function validateVoterID() {
+    const voterInput = document.getElementById('voterid');
+    const voterError = document.getElementById('voterError');
+    const voterValue = voterInput.value.trim().toUpperCase();
+    const voterRegex = /^[A-Z]{3}[0-9]{7}$/;
+
+    voterInput.value = voterValue;
+
+    if (!voterValue) {
+        voterError.textContent = 'Voter ID is required';
+        return false;
+    } else if (!voterRegex.test(voterValue)) {
+        voterError.textContent = 'Voter ID must be 3 letters followed by 7 digits';
+        return false;
+    } else {
+        voterError.textContent = '';
+        return true;
+    }
+}
+
+document.getElementById('voterid').addEventListener('keypress', function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z0-9]$/.test(char)) {
+        e.preventDefault();
+    }
+});
+function validateStep1() {
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isPhoneValid = validatePhone();
+    const isGuardianNameValid = validateGuardianName();
+    const isPANValid = validatePAN();
+    const isAadharValid = validateAadhar();
+    const isPassportValid = validatePassport();
+    const isVoterIDValid = validateVoterID();
+
+    const gender = document.getElementById('gender').value;
+    const marital = document.getElementById('marital').value;
+    const bloodgroup = document.getElementById('bloodgroup').value;
+    const dob = document.getElementById('dob').value;
+
+    const panFile = document.getElementById('Panfile').files.length > 0;
+    const aadharFile = document.getElementById('adharfile').files.length > 0;
+    const passportFile = document.getElementById('Passportfile').files.length > 0;
+    const voterIdFile = document.getElementById('voteridfile').files.length > 0;
+
+    if (isNameValid && isEmailValid && isPhoneValid && isGuardianNameValid &&
+        isPANValid && isAadharValid && isPassportValid && isVoterIDValid &&
+        gender && marital && bloodgroup && dob &&
+        panFile && aadharFile && passportFile && voterIdFile) {
+        showStep(2);
+    } else {
+        validateName();
+        validateEmail();
+        validatePhone();
+        validateGuardianName();
+        validatePAN();
+        validateAadhar();
+        validatePassport();
+        validateVoterID();
+
+        if (!gender) alert("Please select gender");
+        if (!marital) alert("Please select marital status");
+        if (!bloodgroup) alert("Please select blood group");
+        if (!dob) alert("Please select date of birth");
+
+        if (!panFile) alert("Please upload PAN document");
+        if (!aadharFile) alert("Please upload Aadhar document");
+        if (!passportFile) alert("Please upload Passport document");
+        if (!voterIdFile) alert("Please upload Voter ID document");
+    }
+}
+function validateStep2() {
+    const isCurrentAddressValid = validateAddressField(
+        document.getElementById("currentAddress"),
+        document.getElementById("addressError"), 5, 30);
+
+
+    const isAreaValid = validateAddressField(
+        document.getElementById("area"),
+        document.getElementById("areaError"), 5, 30);
+
+    const isCityValid = validateAddressField(
+        document.getElementById("city"),
+        document.getElementById("cityError"), 5, 30);
+
+    const isStateValid = validateAddressField(
+        document.getElementById("state"),
+        document.getElementById("stateError"), 5, 30);
+
+    const isCountryValid = validateAddressField(
+        document.getElementById("country"),
+        document.getElementById("countryError"), 5, 30);
+
+    const isPincodeValid = validatePincode();
+
+    if (
+        isCurrentAddressValid &&
+        isAreaValid &&
+        isCityValid &&
+        isStateValid &&
+        isCountryValid &&
+        isPincodeValid
+    ) {
+        showStep(3);
+    }
+}
+function validateStep3() {
+    let valid = true;
+    const educationBlocks = document.querySelectorAll(".education-block");
+
+    educationBlocks.forEach((block) => {
+        const higherQualification = block.querySelector(".higherQualification");
+        const university = block.querySelector(".university");
+        const yearOfPassing = block.querySelector(".yearOfPassing");
+        const percentage = block.querySelector(".percentage");
+        const specialization = block.querySelector(".specialization");
+
+        const higherQualificationError = block.querySelector(".higherQualificationError");
+        const universityError = block.querySelector(".universityError");
+        const yearOfPassingError = block.querySelector(".yearOfPassingError");
+        const percentageError = block.querySelector(".percentageError");
+        const specializationError = block.querySelector(".specializationError");
+
+        if (!validateEducationField(higherQualification, higherQualificationError, 5, 30)) {
+            valid = false;
+        }
+
+        if (!validateEducationField(university, universityError, 5, 30)) {
+            valid = false;
+        }
+
+        if (!validateYearOfPassing(yearOfPassing, yearOfPassingError)) {
+            valid = false;
+        }
+
+        if (!validatePercentage(percentage, percentageError)) {
+            valid = false;
+        }
+
+        if (!validateEducationField(specialization, specializationError, 5, 30)) {
+            valid = false;
+        }
+    });
+
+    if (valid) {
+        showStep(4);
+    }
+}
+// Validation function for education fields
+function validateEducationField(input, errorElement, minLength, maxLength) {
+    const value = input.value.trim();
+    if (value.length < minLength) {
+        errorElement.textContent = `Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (value.length > maxLength) {
+        errorElement.textContent = `Cannot exceed ${maxLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z\s]+$/.test(value)) {
+        errorElement.textContent = "Only letters and spaces are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+// Validation function for year of passing
+function validateYearOfPassing(input, errorElement) {
+    const value = input.value.trim();
+    if (!/^\d{4}$/.test(value)) {
+        errorElement.textContent = "Enter a valid 4-digit year.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+// Validation function for percentage
+function validatePercentage(input, errorElement) {
+    const value = input.value.trim();
+    if (!/^(\d{1,2}(\.\d{1,2})?|100)$/.test(value)) {
+        errorElement.textContent = "Enter a valid percentage (0-100).";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+function validateStep4() {
+    let valid = true;
+    const employmentBlocks = document.querySelectorAll(".employment-block");
+
+    employmentBlocks.forEach((block) => {
+        const companyName = block.querySelector(".companyName");
+        const designation = block.querySelector(".designation");
+        const duration = block.querySelector(".duration");
+        const reasonForLeaving = block.querySelector(".reasonForLeaving");
+
+        const companyNameError = block.querySelector(".companyNameError");
+        const designationError = block.querySelector(".designationError");
+        const durationError = block.querySelector(".durationError");
+        const reasonError = block.querySelector(".reasonError");
+
+        if (!validateEmploymentField(companyName, companyNameError, 5, 30)) {
+            valid = false;
+        }
+
+        if (!validateEmploymentField(designation, designationError, 5, 30)) {
+            valid = false;
+        }
+
+        if (!validateEmploymentField(duration, durationError, 5, 15)) {
+            valid = false;
+        }
+
+        if (!validateEmploymentField(reasonForLeaving, reasonError, 5, 30)) {
+            valid = false;
+        }
+    });
+
+    if (valid) {
+        showStep(5);
+    }
+}
+function validateEmploymentField(input, errorElement, minLength, maxLength) {
+    const value = input.value.trim();
+    if (value.length < minLength) {
+        errorElement.textContent = `Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (value.length > maxLength) {
+        errorElement.textContent = `Cannot exceed ${maxLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z0-9\s]+$/.test(value)) {
+        errorElement.textContent = "Only letters, numbers, and spaces are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+function attachEmploymentListeners(block) {
+    const companyName = block.querySelector(".companyName");
+    const designation = block.querySelector(".designation");
+    const duration = block.querySelector(".duration");
+    const reasonForLeaving = block.querySelector(".reasonForLeaving");
+
+    const companyNameError = block.querySelector(".companyNameError");
+    const designationError = block.querySelector(".designationError");
+    const durationError = block.querySelector(".durationError");
+    const reasonError = block.querySelector(".reasonError");
+
+    // Add input event listeners for validation
+    companyName.addEventListener("input", () =>
+        validateEmploymentField(companyName, companyNameError, 5, 30)
+    );
+
+    designation.addEventListener("input", () =>
+        validateEmploymentField(designation, designationError, 5, 30)
+    );
+    duration.addEventListener("input", () =>
+        validateEmploymentField(duration, durationError, 5, 15)
+    );
+
+    reasonForLeaving.addEventListener("input", () =>
+        validateEmploymentField(reasonForLeaving, reasonError, 5, 30)
+    );
+}
+document.addEventListener("DOMContentLoaded", () => {
+    const initialEmploymentBlock = document.querySelector(".employment-block");
+    attachEmploymentListeners(initialEmploymentBlock);
+});
+
+function validateStep5() {
+    const isBankNameValid = validateBankName();
+    const isAccountNumberValid = validateAccountNumber();
+    const isBranchNameValid = validateBranchName();
+    const isIFSCCodeValid = validateIFSCCode();
+
+    if (isBankNameValid && isAccountNumberValid && isBranchNameValid && isIFSCCodeValid) {
+        const successMessage = document.getElementById("successMessage");
+        successMessage.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        submitAllDetails_2();
+    } else {
+        alert("Please correct the errors in the form before submitting.");
+    }
+}
+
+function prevStep() {
+    const steps = document.querySelectorAll(".form-section");
+    let currentIndex = [...steps].findIndex(step => step.classList.contains("active"));
+    if (currentIndex > 0) showStep(currentIndex);
+}
+
+window.onload = () => showStep(1);
+function validateTextField(id, errorId) {
+    let minLength = 5;
+    const input = document.getElementById(id);
+    const error = document.getElementById(errorId);
+    const value = input.value.trim();
+
+    if (value.length < minLength) {
+        error.textContent = ` Must be at least ${minLength} characters.`;
+        error.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z\s]+$/.test(value)) {
+        error.textContent = "Only letters and spaces are allowed.";
+        error.style.display = "block";
+        return false;
+    } else {
+        error.textContent = "";
+        error.style.display = "none";
+        return true;
+    }
+}
+function validatePincode() {
+    const pincodeInput = document.getElementById("pincode");
+    const pincodeError = document.getElementById("pincodeError");
+    const pincodeValue = pincodeInput.value.trim();
+
+    if (!/^[1-9][0-9]{5}$/.test(pincodeValue)) {
+        pincodeError.textContent = "Pincode must be 6 digits and not start with 0.";
+        pincodeError.style.display = "block";
+        return false;
+    } else {
+        pincodeError.textContent = "";
+        pincodeError.style.display = "none";
+        return true;
+    }
+}
+["area", "city", "state", "country"].forEach((id) => {
+    document.getElementById(id).addEventListener("keypress", allowOnlyLetters);
+    document.getElementById(id).addEventListener("input", () => validateTextField(id, id + "Error"));
+});
+document.getElementById("pincode").addEventListener("keypress", allowOnlyNumbers);
+document.getElementById("pincode").addEventListener("input", validatePincode);
+
+function allowOnlyLetters(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault();
+    }
+}
+function allowOnlyNumbers(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^\d$/.test(char)) {
+        e.preventDefault();
+    }
+}
+function validateTextField(input, errorElement, minLength = 5) {
+    const value = input.value.trim();
+    if (value.length < minLength) {
+        errorElement.textContent = `Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z\s]+$/.test(value)) {
+        errorElement.textContent = "Only letters and spaces are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+function validateNumberField(input, errorElement, exactLength) {
+    const value = input.value.trim();
+    if (value.length !== exactLength) {
+        errorElement.textContent = ` Must be exactly ${exactLength} digits.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^\d+$/.test(value)) {
+        errorElement.textContent = "Only numeric values are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+function validatePercentageField(input, errorElement) {
+    const value = input.value.trim();
+    if (!/^(\d{1,2}(\.\d{1,2})?|100)$/.test(value)) {
+        errorElement.textContent = "Enter a valid percentage (0-100).";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+// Validation function for alphanumeric fields
+function validateAlphanumericField(input, errorElement, minLength) {
+    const value = input.value.trim();
+    if (value.length < minLength) {
+        errorElement.textContent = ` Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z0-9\s]+$/.test(value)) {
+        errorElement.textContent = "Only letters and numbers are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+
+
+function validateAddressField(input, errorElement, minLength, maxLength) {
+    const value = input.value.trim();
+
+    if (value.length < minLength) {
+        errorElement.textContent = ` Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (value.length > maxLength) {
+        errorElement.textContent = `Cannot exceed ${maxLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z0-9\s,\/\-#]+$/.test(value)) {
+        errorElement.textContent = "Only letters, numbers, and valid symbols are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+function validatePincode() {
+    const pincodeInput = document.getElementById("pincode");
+    const pincodeError = document.getElementById("pincodeError");
+    const pincodeValue = pincodeInput.value.trim();
+
+    if (!/^[1-9][0-9]{5}$/.test(pincodeValue)) {
+        pincodeError.textContent = "Pincode must be 6 digits and not start with 0.";
+        pincodeError.style.display = "block";
+        return false;
+    } else {
+        pincodeError.textContent = "";
+        pincodeError.style.display = "none";
+        return true;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const currentAddress = document.getElementById("currentAddress");
+    const area = document.getElementById("area");
+    const city = document.getElementById("city");
+    const state = document.getElementById("state");
+    const country = document.getElementById("country");
+    const pincode = document.getElementById("pincode");
+
+    const currentAddressError = document.getElementById("addressError");
+    const areaError = document.getElementById("areaError");
+    const cityError = document.getElementById("cityError");
+    const stateError = document.getElementById("stateError");
+    const countryError = document.getElementById("countryError");
+    const pincodeError = document.getElementById("pincodeError");
+
+    // Add input event listeners for real-time validation
+    currentAddress.addEventListener("input", () =>
+        validateAddressField(currentAddress, currentAddressError, 5, 30)
+    );
+
+    area.addEventListener("input", () =>
+        validateAddressField(area, areaError, 5, 30)
+    );
+
+    city.addEventListener("input", () =>
+        validateAddressField(city, cityError, 5, 30)
+    );
+
+    state.addEventListener("input", () =>
+        validateAddressField(state, stateError, 5, 30)
+    );
+
+    country.addEventListener("input", () =>
+        validateAddressField(country, countryError, 5, 30)
+    );
+
+    pincode.addEventListener("input", validatePincode);
+});
+
+function validateBankName() {
+    const bankNameInput = document.getElementById("bankName");
+    const bankNameError = document.getElementById("bankNameError");
+    const bankNameValue = bankNameInput.value.trim();
+
+    if (bankNameValue.length < 5) {
+        bankNameError.textContent = "Bank name must be at least 5 characters.";
+        bankNameError.style.display = "block";
+        return false;
+    } else if (bankNameValue.length > 30) {
+        bankNameError.textContent = "Bank name cannot exceed 30 characters.";
+        bankNameError.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z\s]+$/.test(bankNameValue)) {
+        bankNameError.textContent = "Only letters and spaces are allowed.";
+        bankNameError.style.display = "block";
+        return false;
+    } else {
+        bankNameError.textContent = "";
+        bankNameError.style.display = "none";
+        return true;
+    }
+}
+
+function validateAccountNumber() {
+    const accountNumberInput = document.getElementById("accountNumber");
+    const accountNumberError = document.getElementById("accountNumberError");
+    const accountNumberValue = accountNumberInput.value.trim();
+
+    if (accountNumberValue.length < 8) {
+        accountNumberError.textContent = "Account number must be exactly 15 digits.";
+        accountNumberError.style.display = "block";
+        return false;
+    } else if (accountNumberValue.length > 15) {
+        accountNumberError.textContent = "Account number cannot exceed 15 digits.";
+        accountNumberError.style.display = "block";
+        return false;
+    } else if (!/^\d+$/.test(accountNumberValue)) {
+        accountNumberError.textContent = "Only numeric values are allowed.";
+        accountNumberError.style.display = "block";
+        return false;
+    } else {
+        accountNumberError.textContent = "";
+        accountNumberError.style.display = "none";
+        return true;
+    }
+}
+
+function validateIFSCCode() {
+    const ifscCodeInput = document.getElementById("ifscCode");
+    const ifscCodeError = document.getElementById("ifscCodeError");
+    let ifscCodeValue = ifscCodeInput.value.trim();
+
+    // Restrict input to 10 characters
+    if (ifscCodeValue.length > 10) {
+        ifscCodeInput.value = ifscCodeValue.slice(0, 10); // Trim to 10 characters
+        ifscCodeValue = ifscCodeInput.value; // Update the value after trimming
+    }
+
+    if (ifscCodeValue.length < 7) {
+        ifscCodeError.textContent = "IFSC code must be at least 7 characters.";
+        ifscCodeError.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z0-9]+$/.test(ifscCodeValue)) {
+        ifscCodeError.textContent = "Only alphanumeric values are allowed.";
+        ifscCodeError.style.display = "block";
+        return false;
+    } else {
+        ifscCodeError.textContent = "";
+        ifscCodeError.style.display = "none";
+        return true;
+    }
+}
+
+// Add event listeners for real-time validation and restriction
+document.addEventListener("DOMContentLoaded", () => {
+    const ifscCodeInput = document.getElementById("ifscCode");
+
+    // Restrict invalid input and enforce 10-character limit
+    ifscCodeInput.addEventListener("input", validateIFSCCode);
+
+    // Prevent typing more than 10 characters
+    ifscCodeInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+
+        // Allow only alphanumeric values
+        if (!/^[A-Za-z0-9]$/.test(char)) {
+            e.preventDefault(); // Prevent invalid input
+        }
+
+        // Prevent typing more than 10 characters
+        if (ifscCodeInput.value.length >= 10) {
+            e.preventDefault();
+        }
+    });
+});
+
+function validateBranchName() {
+    const branchNameInput = document.getElementById("branchName");
+    const branchNameError = document.getElementById("branchNameError");
+    const branchNameValue = branchNameInput.value.trim();
+
+    if (branchNameValue.length < 5) {
+        branchNameError.textContent = "Branch name must be at least 5 characters.";
+        branchNameError.style.display = "block";
+        return false;
+    } else if (branchNameValue.length > 30) {
+        branchNameError.textContent = "Branch name cannot exceed 30 characters.";
+        branchNameError.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z\s]+$/.test(branchNameValue)) {
+        branchNameError.textContent = "Only letters and spaces are allowed.";
+        branchNameError.style.display = "block";
+        return false;
+    } else {
+        branchNameError.textContent = "";
+        branchNameError.style.display = "none";
+        return true;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const bankNameInput = document.getElementById("bankName");
+    const accountNumberInput = document.getElementById("accountNumber");
+    const branchNameInput = document.getElementById("branchName");
+
+    bankNameInput.addEventListener("input", validateBankName);
+    accountNumberInput.addEventListener("input", validateAccountNumber);
+    branchNameInput.addEventListener("input", validateBranchName);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const bankNameInput = document.getElementById("bankName");
+    const accountNumberInput = document.getElementById("accountNumber");
+
+    // Restrict invalid input for Bank Name
+    bankNameInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+        if (!/^[A-Za-z\s]$/.test(char)) {
+            e.preventDefault();
+        }
+    });
+
+    // Restrict invalid input for Account Number
+    accountNumberInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+        if (!/^\d$/.test(char)) {
+            e.preventDefault();
+        }
+    });
+
+    // Add real-time validation for Bank Name and Account Number
+    bankNameInput.addEventListener("input", validateBankName);
+    accountNumberInput.addEventListener("input", validateAccountNumber);
+});
+
+document.getElementById("accountNumber").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^\d$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.getElementById("bankName").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const ifscCodeInput = document.getElementById("ifscCode");
+
+    // Add real-time validation for IFSC Code
+    ifscCodeInput.addEventListener("input", validateIFSCCode);
+
+    // Restrict invalid input for IFSC Code
+    ifscCodeInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+        if (!/^[A-Za-z0-9]$/.test(char)) {
+            e.preventDefault();
+        }
+    });
+});
+
+document.getElementById("ifscCode").addEventListener("input", function (e) {
+    const ifscCodeInput = e.target;
+
+    // Restrict input to 15 characters
+    if (ifscCodeInput.value.length > 15) {
+        ifscCodeInput.value = ifscCodeInput.value.slice(0, 15); // Trim to 15 characters
+    }
+});
+
+document.getElementById("ifscCode").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+
+    // Allow only alphanumeric values
+    if (!/^[A-Za-z0-9]$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+
+    // Prevent typing more than 15 characters
+    const ifscCodeInput = e.target;
+    if (ifscCodeInput.value.length >= 15) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const companyNameInput = document.getElementById("companyName");
+    const designationInput = document.getElementById("designation");
+    const durationInput = document.getElementById("duration");
+
+    // Restrict invalid input for Previous Company Name
+    companyNameInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+        if (!/^[A-Za-z\s]$/.test(char)) {
+            e.preventDefault();
+        }
+    });
+
+    // Restrict invalid input for Designation
+    designationInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+        if (!/^[A-Za-z\s]$/.test(char)) {
+            e.preventDefault();
+        }
+    });
+
+    // Restrict invalid input and validate Duration
+    durationInput.addEventListener("keypress", function (e) {
+        const char = String.fromCharCode(e.which);
+        const allowedPattern = /^[0-9\sA-Za-z]+$/;
+        if (!allowedPattern.test(char)) {
+            e.preventDefault();
+        }
+    });
+
+    durationInput.addEventListener("input", function () {
+        const durationError = document.getElementById("durationError");
+        const value = durationInput.value.trim();
+        const validPattern = /^[1-9][0-9]*\s(month|months|year|years)$/i;
+
+        if (!validPattern.test(value)) {
+            durationError.textContent = "Enter a valid duration (e.g., '1 month', '2 years').";
+            durationError.style.display = "block";
+        } else {
+            durationError.textContent = "";
+            durationError.style.display = "none";
+        }
+    });
+});
+
+document.getElementById("designation").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.getElementById("duration").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    const allowedPattern = /^[0-9\sA-Za-z]+$/; // Allow numbers, spaces, and letters
+    if (!allowedPattern.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.getElementById("duration").addEventListener("input", function () {
+    const durationInput = document.getElementById("duration");
+    const durationError = document.getElementById("durationError");
+    const value = durationInput.value.trim();
+
+    const validPattern = /^[1-9][0-9]*\s(month|months|year|years)$/i; // Valid patterns
+    if (!validPattern.test(value)) {
+        durationError.textContent = "Enter a valid duration (e.g., '1 month', '2 years').";
+        durationError.style.display = "block";
+    } else {
+        durationError.textContent = "";
+        durationError.style.display = "none";
+    }
+});
+
+document.getElementById("companyName").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.getElementById("branchName").addEventListener("input", function () {
+    const branchNameInput = document.getElementById("branchName");
+    const branchNameError = document.getElementById("branchNameError");
+    const value = branchNameInput.value.trim();
+
+    if (!/^[A-Za-z\s]+$/.test(value)) {
+        branchNameError.textContent = "Only letters and spaces are allowed.";
+        branchNameError.style.display = "block";
+    } else {
+        branchNameError.textContent = "";
+        branchNameError.style.display = "none";
+    }
+});
+
+document.getElementById("branchName").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.getElementById("branchName").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault(); // Prevent invalid input
+    }
+});
+
+document.getElementById("passport").addEventListener("input", function (e) {
+    const passportInput = e.target;
+    const passportValue = passportInput.value.toUpperCase(); // Convert to uppercase for consistency
+    // Restrict input to 8 characters
+    if (passportValue.length > 8) {
+        passportInput.value = passportValue.slice(0, 8);
+    }
+    // Validate the pattern: first character must be a letter, remaining 7 must be digits
+    const passportRegex = /^[A-Z][0-9]{0,7}$/;
+    if (!passportRegex.test(passportValue)) {
+        passportInput.value = passportValue.slice(0, -1); // Remove the last invalid character
+    }
+});
+
+document.getElementById("passport").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    const passportInput = e.target;
+    
+    if (passportInput.value.length === 0 && !/^[A-Za-z]$/.test(char)) {
+        e.preventDefault(); 
+    } else if (passportInput.value.length > 0 && !/^\d$/.test(char)) {
+        e.preventDefault(); 
+    }
+});
+
+document.getElementById("phoneNumber").addEventListener("input", function (e) {
+    const phoneInput = e.target;
+    
+    if (phoneInput.value.length > 10) {
+        phoneInput.value = phoneInput.value.slice(0, 10); // Trim to 10 digits
+    }
+});
+
+document.getElementById("phoneNumber").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    // Allow only numeric values
+    if (!/^\d$/.test(char)) {
+        e.preventDefault(); 
+    }
+});
+
+document.getElementById("dob").addEventListener("input", function (e) {
+    const dobInput = e.target;
+    const dobError = document.getElementById("dobError");
+    // Extract the year, month, and day from the input value
+    let [year, month = "01", day = "01"] = dobInput.value.split("-");
+    
+    if (year.length > 4) {
+        year = year.slice(0, 4);
+    }
+    // Automatically format the input to YYYY-MM-DD
+    dobInput.value = `${year}-${month}-${day}`;
+    // Validate the year
+    if (year.length === 4 && year > 2003) {
+        dobError.textContent = "Below 22 years are not eligible to fill this form.";
+        dobError.style.display = "block";
+    } else {
+        dobError.textContent = "";
+        dobError.style.display = "none";
+    }
+});
+
+document.getElementById("accountNumber").addEventListener("input", function (e) {
+    const accountNumberInput = e.target;
+    // Restrict input to 15 digits
+    if (accountNumberInput.value.length > 15) {
+        accountNumberInput.value = accountNumberInput.value.slice(0, 15); // Trim to 15 digits
+    }
+});
+
+document.getElementById("accountNumber").addEventListener("keypress", function (e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^\d$/.test(char)) {
+        e.preventDefault();
+    }
+});
+
+document.getElementById("email").addEventListener("input", function (e) {
+    const emailInput = e.target;
+    const emailError = document.getElementById("emailError");
+    const emailValue = emailInput.value.trim();
+    const validEmailRegex = /^[^\s@]+@(gmail\.com|yahoo\.com|outlook\.com)$/;
+ 
+    if (!validEmailRegex.test(emailValue)) {
+        emailError.textContent = "Only emails ending with @gmail.com, @yahoo.com, or @outlook.com are allowed.";
+        emailError.style.display = "block";
+    } else {
+        emailError.textContent = "";
+        emailError.style.display = "none";
+    }
+});
+document.getElementById("email").addEventListener("keypress", function (e) {
+    const emailInput = e.target;
+    const emailValue = emailInput.value;
+    // Prevent typing after ".com"
+    if (emailValue.endsWith(".com")) {
+        e.preventDefault();
+    }
+});
+
+// Function to add a new education block
+function addEducation() {
+    const container = document.getElementById("educationContainer");
+    const firstBlock = container.querySelector(".education-block");
+   
+    const newBlock = firstBlock.cloneNode(true);
+    
+    newBlock.querySelectorAll("input").forEach((input) => (input.value = ""));
+    newBlock.querySelectorAll(".error-msg").forEach((msg) => (msg.textContent = ""));
+   
+    const existingRemoveBtn = newBlock.querySelector(".remove-education");
+    if (existingRemoveBtn) {
+        existingRemoveBtn.remove();
+    }
+    // Add a new remove button inside the new block
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Remove";
+    removeBtn.classList.add("remove-education");
+    removeBtn.addEventListener("click", function () {
+        removeEducation(removeBtn);
+    });
+    
+    newBlock.appendChild(removeBtn);
+    container.appendChild(newBlock);
+    attachEducationListeners(newBlock);
+
+
+}
+// Function to remove an education block
+function removeEducation(button) {
+    const container = document.getElementById("educationContainer");
+    if (container.children.length > 1) {
+        button.parentElement.remove();
+    } else {
+        alert("At least one education entry is required.");
+    }
+}
+// Function to attach validation listeners to an education block
+function attachEducationListeners(block) {
+    const higherQualification = block.querySelector(".higherQualification");
+    const university = block.querySelector(".university");
+    const yearOfPassing = block.querySelector(".yearOfPassing");
+    const percentage = block.querySelector(".percentage");
+    const specialization = block.querySelector(".specialization");
+
+    const higherQualificationError = block.querySelector(".higherQualificationError");
+    const universityError = block.querySelector(".universityError");
+    const yearOfPassingError = block.querySelector(".yearOfPassingError");
+    const percentageError = block.querySelector(".percentageError");
+    const specializationError = block.querySelector(".specializationError");
+   
+    higherQualification.addEventListener("keypress", allowOnlyLetters);
+    higherQualification.addEventListener("input", () =>
+        validateEducationField(higherQualification, higherQualificationError, 5, 30)
+    );
+
+    university.addEventListener("keypress", allowOnlyLetters);
+    university.addEventListener("input", () =>
+        validateEducationField(university, universityError, 5, 30)
+    );
+
+    yearOfPassing.addEventListener("keypress", allowOnlyNumbers);
+    yearOfPassing.addEventListener("input", () =>
+        validateYearOfPassing(yearOfPassing, yearOfPassingError)
+    );
+
+    percentage.addEventListener("keypress", allowOnlyNumbers);
+    percentage.addEventListener("input", () =>
+        validatePercentage(percentage, percentageError)
+    );
+
+    specialization.addEventListener("keypress", allowOnlyLetters);
+    specialization.addEventListener("input", () =>
+        validateEducationField(specialization, specializationError, 5, 30)
+    );
+}
+// Function to add a new employment block
+function addEmployment() {
+    const container = document.getElementById("employmentContainer");
+    const firstBlock = container.querySelector(".employment-block");
+ 
+    const newBlock = firstBlock.cloneNode(true);
+   
+    newBlock.querySelectorAll("input").forEach((input) => (input.value = ""));
+    newBlock.querySelectorAll(".error-msg").forEach((msg) => (msg.textContent = ""));
+    
+    const existingRemoveBtn = newBlock.querySelector(".remove-employment");
+    if (existingRemoveBtn) {
+        existingRemoveBtn.remove();
+    }
+
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Remove";
+    removeBtn.classList.add("remove-employment");
+    removeBtn.addEventListener("click", function () {
+        removeEmployment(removeBtn);
+    });
+    newBlock.appendChild(removeBtn);
+    container.appendChild(newBlock);
+    attachEmploymentListeners(newBlock);
+}
+function removeEmployment(button) {
+    const container = document.getElementById("employmentContainer");
+    if (container.children.length > 1) {
+        button.parentElement.remove();
+    } else {
+        alert("At least one employment entry is required.");
+    }
+}
+// Function to attach validation listeners to an employment block
+function attachEmploymentListeners(block) {
+    const companyName = block.querySelector(".companyName");
+    const designation = block.querySelector(".designation");
+    const duration = block.querySelector(".duration");
+    const reasonForLeaving = block.querySelector(".reasonForLeaving");
+
+    const companyNameError = block.querySelector(".companyNameError");
+    const designationError = block.querySelector(".designationError");
+    const durationError = block.querySelector(".durationError");
+    const reasonError = block.querySelector(".reasonError");
+
+    // Add input and keypress event listeners for validation
+    companyName.addEventListener("keypress", allowOnlyLetters);
+    companyName.addEventListener("input", () =>
+        validateEmploymentField(companyName, companyNameError, 5, 30)
+    );
+
+    designation.addEventListener("keypress", allowOnlyLetters);
+    designation.addEventListener("input", () =>
+        validateEmploymentField(designation, designationError, 5, 30)
+    );
+
+    duration.addEventListener("keypress", allowOnlyAlphanumeric);
+    duration.addEventListener("input", () =>
+        validateEmploymentField(duration, durationError, 5, 15)
+    );
+
+    reasonForLeaving.addEventListener("keypress", allowOnlyAlphanumeric);
+    reasonForLeaving.addEventListener("input", () =>
+        validateEmploymentField(reasonForLeaving, reasonError, 5, 30)
+    );
+}
+//  function to allow only letters
+function allowOnlyLetters(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z\s]$/.test(char)) {
+        e.preventDefault();
+    }
+}
+//  function to allow only numbers
+function allowOnlyNumbers(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^\d$/.test(char)) {
+        e.preventDefault();
+    }
+}
+// Helper function to allow only alphanumeric characters
+function allowOnlyAlphanumeric(e) {
+    const char = String.fromCharCode(e.which);
+    if (!/^[A-Za-z0-9\s]$/.test(char)) {
+        e.preventDefault();
+    }
+}
+// Validation function for education fields
+function validateEducationField(input, errorElement, minLength, maxLength) {
+    const value = input.value.trim();
+    if (value.length < minLength) {
+        errorElement.textContent = `Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (value.length > maxLength) {
+        errorElement.textContent = `Cannot exceed ${maxLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z\s]+$/.test(value)) {
+        errorElement.textContent = "Only letters and spaces are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+// Validation function for employment fields
+function validateEmploymentField(input, errorElement, minLength, maxLength) {
+    const value = input.value.trim();
+    if (value.length < minLength) {
+        errorElement.textContent = `Must be at least ${minLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (value.length > maxLength) {
+        errorElement.textContent = `Cannot exceed ${maxLength} characters.`;
+        errorElement.style.display = "block";
+        return false;
+    } else if (!/^[A-Za-z0-9\s]+$/.test(value)) {
+        errorElement.textContent = "Only letters, numbers, and spaces are allowed.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+
+// Validation function for year of passing
+function validateYearOfPassing(input, errorElement) {
+    const value = input.value.trim();
+    if (!/^\d{4}$/.test(value)) {
+        errorElement.textContent = "Enter a valid 4-digit year.";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+
+// Validation function for percentage
+function validatePercentage(input, errorElement) {
+    const value = input.value.trim();
+    if (!/^(\d{1,2}(\.\d{1,2})?|100)$/.test(value)) {
+        errorElement.textContent = "Enter a valid percentage (0-100).";
+        errorElement.style.display = "block";
+        return false;
+    } else {
+        errorElement.textContent = "";
+        errorElement.style.display = "none";
+        return true;
+    }
+}
+// Attach validation listeners to the initial blocks on page load
+document.addEventListener("DOMContentLoaded", () => {
+    const initialEducationBlock = document.querySelector(".education-block");
+
+    attachEducationListeners(initialEducationBlock);
+});
+    </script>
+</body>
+</html>
